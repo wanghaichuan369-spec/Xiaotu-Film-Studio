@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="/film.css"><title>拉片 · 洗小土影视工作台</title><link rel="stylesheet" href="/writing.css"><link rel="stylesheet" href="/cv.css"></head>
+<body>
+<section id="shelf">
+<header><h1><b>▥</b> 电影片库</h1><span id="stats"></span><i></i><input id="search" type="search" placeholder="搜索片名、年份或文件名"><button id="cvOnline">CineViz 在线 ↗</button><button class="writerLaunch" data-write="launch">剧本拉片</button><button data-do="refresh">刷新</button><button data-do="add" class="accent">管理素材授权</button></header>
+<div id="cats" class="bar"></div><div id="grid"></div>
+<footer>片库显示已授权的视频。可在「本地素材」添加、刷新或移除文件和文件夹。<i></i><button data-do="settings">智能体设置</button><button data-do="folder">导出文件夹 ↗</button></footer></section>
+<section id="bench" hidden>
+<header><button data-do="back">‹ 片库</button><div id="filmTitle"></div><button id="star" data-do="star">☆</button><span id="info"></span><i></i><button id="cvLaunch">拉片图表</button><button class="writerLaunch" data-write="launch">剧本拉片</button><button data-do="rename">改片名</button><button data-do="keys">快捷键</button><button data-do="folder">导出文件夹 ↗</button></header>
+<main><article>
+<div class="bar toolbar"><select id="guides"><option>构图辅助线</option><option>三分法</option><option>黄金分割</option><option>中心十字</option><option>对角线</option><option>安全框</option><option>2.39∶1 遮幅</option><option>九宫格与对角线</option></select><button data-do="mono">黑白</button><button data-do="freeze" title="固定当前画面，在旁边逐帧比对">双帧对比</button><button data-do="compat">兼容播放</button><i></i><button data-do="wide">专注</button><button data-do="full">全屏</button></div>
+<div id="screen"><div id="pin" hidden><img><small></small></div><div id="live"><video id="v" playsinline preload="auto"></video><canvas id="overlay"></canvas><div id="busy" hidden></div></div></div>
+<div class="bar transport"><button data-do="prev" title="上一帧 ←">◀︎│</button><button data-do="play" id="play">▶</button><button data-do="next" title="下一帧 →">│▶︎</button><input id="tc" title="输入时分秒或总秒数，回车跳转"><small id="dur"></small><i></i><button data-do="mute">静音</button><select id="speed"><option>.1×</option><option>.25×</option><option>.5×</option><option>.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button data-do="loop">循环</button></div>
+<div id="timeline"><canvas id="track"></canvas><small id="readout"></small></div>
+<div class="bar trim"><button data-do="in">I　入点</button><button data-do="out">O　出点</button><button data-do="range" id="range"></button><i></i><button data-do="zoom">放大时间线</button><button data-do="short">取后 5 秒</button></div>
+<div class="bar actions"><button data-do="mark">＋ 标记 M</button><button data-do="snap">截图 PNG</button><button data-do="gif">制作 GIF</button><i></i><button data-do="detect">自动拆镜</button><button class="accent" data-do="analyse">分析选区 ↗</button></div>
+</article><aside><nav class="bar"><button data-tab="ai">智能拉片</button><button data-tab="shots">镜头表</button><button data-tab="notes">拉片卡 <span id="num"></span></button></nav>
+<div id="right">
+<section id="ai">
+<div id="triplet"></div>
+<div class="row"><strong>镜头迁移</strong><i></i><button data-do="settings">智能体设置</button></div>
+<input id="goal" placeholder="换成你的场景，如雨夜街头等车的女人">
+<div class="row checks"><label><input type="checkbox" checked value="运镜">运镜</label><label><input type="checkbox" checked value="构图">构图</label><label><input type="checkbox" checked value="色彩">色彩</label></div>
+<div id="result"></div>
+<div id="prompts" hidden><div class="row"><strong>可编辑提示词</strong><i></i><button data-do="copy">复制全部</button></div>
+<textarea id="prompt" rows="6"></textarea><div class="row"><button data-do="board" id="toBoard">送到分镜</button><button data-do="agent" class="gold">视觉智能体精拉</button></div><div id="reply"></div></div>
+<div class="row"><button class="accent" data-do="savecard">＋ 存为拉片卡</button><button data-tab="notes">写笔记</button></div>
+<p class="sub">本地分析读取选区画面，估算背景位移、细节分布与色彩。视觉智能体按次确认后只发送五张缩略帧、测量和任务文字。</p></section>
+<section id="shots" hidden><h3>自动拆镜</h3>
+<div class="row"><select id="scope"><option value="range">当前选区</option><option value="minute">从此处起 1 分钟</option><option value="all">整部影片</option></select><select id="sensitivity"><option value=".12">灵敏</option><option value=".24" selected>标准</option><option value=".4">保守</option></select><button data-do="cut" class="accent">开始</button></div>
+<p class="sub">按画面突变估算切点。可在下方手动增删，点击镜头跳转并设置选区。重新检测会更新本片镜头表，标记和卡片独立保留。</p>
+<div id="job"></div><div class="row"><button data-do="split">在此切开</button><button data-do="merge">移除近切点</button><button data-do="shotcsv">导出表</button></div>
+<div class="row"><button class="accent" data-do="batch">连续拉片 → 批量存卡</button></div><div id="marks"></div><div id="shotlist"></div></section>
+<section id="notes" hidden><div class="row"><strong>我的拉片卡</strong><i></i><button data-do="html">图文报告</button><button data-do="csv">CSV</button></div>
+<input id="tags" placeholder="标签，如长镜头、框中框、低调光">
+<textarea rows="5" id="note" placeholder="谁先入画？注意力如何转移？声音何时进入？为什么在这里切？"></textarea>
+<div class="row"><button data-do="savecard" class="accent">存入当前选区</button><button data-do="newnote">清空草稿</button></div>
+<input type="search" id="findnote" placeholder="筛选笔记、标签和提示词"><div id="cards"></div></section>
+</div></aside></main>
+<footer><span id="status">就绪</span><i></i><button hidden id="reveal" data-do="reveal"></button><small id="saved"></small></footer></section>
+<dialog id="dialog"><div id="dialogBody"></div></dialog><div id="toast" hidden></div><script src="/film.js"></script><div id="writer" hidden></div><script src="/writing.js"></script><section id="cv" hidden></section><script src="/cv.js"></script></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
+<title>学习 · 洗小土影视工作台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111216;color:#f1f1f5;font:13px "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+header{height:64px;display:flex;align-items:center;gap:7px;background:#191a1f;border-bottom:1px solid #ffffff16;padding:10px 14px;user-select:none}
+button,select{font:inherit;white-space:nowrap;border-radius:24px;border:1px solid #ffffff1e;background:#282a30;color:#f1f1f5;min-height:32px;padding:4px 12px;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled),select:hover{background:#35373f}
+button:focus-visible,select:focus-visible{outline:2px solid #d5ccff;outline-offset:2px}
+#site{flex:1;min-width:0;margin-inline:8px}
+#site b,#site small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#site small{color:#a9abb4;margin-top:2px}
+select{color:#242331;background:#eae8ff;font-weight:600}select:hover{background:#dbd6fa}
+#notice{height:calc(100vh - 64px);display:grid;place-content:center;text-align:center;color:#cbcbd4;line-height:1.8;padding-inline:38px}
+@media(max-width:820px){header{gap:4px;padding-inline:8px}button,select{padding-inline:9px}}
+</style>
+</head>
+<body>
+<header>
+<button data-study="back" disabled>后退</button>
+<button data-study="forward" disabled>前进</button>
+<button data-study="refresh">刷新</button>
+<div id="site"><b>学习</b><small>正在连接…</small></div>
+<select id="mode" aria-label="字幕翻译" title="只翻译当前网页可读取的字幕，需先打开网站字幕">
+<option value="off">原文字幕</option><option value="zh">译成中文</option><option value="en">译成英文</option><option value="dual">中英双语</option>
+</select>
+<button data-study="browser">在浏览器打开</button>
+<button data-study="close">返回学习</button>
+</header>
+<div id="notice" role="status">正在连接学习网站…</div>
+</body>
+</html>

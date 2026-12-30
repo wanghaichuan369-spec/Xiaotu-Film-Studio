@@ -1,0 +1,151 @@
+/* Only the attack keys accept pointer input. All other HUD elements sit
+   outside the actors' primary band and never intercept a tap. */
+.battle {
+  --hp-self:var(--fp-positive,#8bdeb5);
+  --hp-foe:var(--fp-error,#ff978a);
+  --stat-top:max(68px,calc(env(safe-area-inset-top) + 54px));
+  --hud-edge:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
+  --battle-dock:calc(var(--dock,26px) + clamp(10px,2vh,25px));
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;color:var(--fp-text,#f3f0e9);user-select:none;
+}
+.battle-top {
+  position:absolute;top:var(--stat-top);left:var(--hud-edge);right:var(--hud-edge);
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+  gap:clamp(12px,2.25vw,36px);margin-inline:auto;max-width:1100px;
+  text-shadow:0 1px 2px #000,0 1px 8px #000b;
+}
+.battle-stat{min-width:0;color:var(--hp-self)}
+.battle-stat.foe{color:var(--hp-foe);text-align:right}
+.battle-stat b{display:block;font-size:clamp(13px,1.04vw,17px);font-weight:600;word-spacing:.18em}
+.battle-time{
+  display:block;min-width:6ch;padding:6px 11px;border-radius:5px;
+  font:600 clamp(16px,1.6vw,25px)/1.25 var(--fp-numbers,monospace);
+  color:var(--fp-text,#f3f0e9);text-align:center;background:#141413be;
+  box-shadow:inset 0 0 0 1px #f3f0e949;
+}
+.battle-meter{
+  height:6px;margin-top:5px;border-radius:2px;overflow:hidden;
+  background:#100f0fd9;box-shadow:0 0 0 1px #ffffff42,0 1px 4px #0007;
+}
+.battle-meter i{display:block;height:100%;width:100%;background:currentColor;transform-origin:left;transition:transform .12s}
+.foe .battle-meter i{transform-origin:right}
+.battle[data-threat=true]{box-shadow:inset 0 0 48px #ff4c3961}
+.battle[data-threat=true] .battle-time{color:#ffd9cc;background:#431811e8;box-shadow:inset 0 0 0 1px var(--hp-foe)}
+.battle-warn{
+  position:absolute;left:50%;top:calc(var(--stat-top) + clamp(43px,4.2vw,53px));
+  transform:translateX(-50%);white-space:nowrap;
+  background:#381911ed;color:#ffd6c6;padding:4px 10px;border-radius:4px;
+  border:1px solid #ff978a8f;font-size:clamp(14px,1.15vw,19px);font-weight:650;letter-spacing:.045em;
+}
+.battle-warn:empty{display:none}
+.battle-hit{
+  position:absolute;right:var(--hud-edge);top:calc(var(--stat-top) + 50px);opacity:0;
+  font:700 clamp(20px,2.25vw,35px)/1.05 var(--fp-numbers,monospace);
+  color:var(--fp-warm,#ffda9b);text-shadow:0 1px 3px #000,0 2px 9px #0008;
+}
+.battle-hit[data-side=self]{right:auto;left:var(--hud-edge);color:var(--hp-foe)}
+.battle-hit[data-flash=one]{animation:battle-rise .5s ease-out}
+.battle-hit[data-flash=two]{animation:battle-rise-alt .5s ease-out}
+@keyframes battle-rise{0%,35%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes battle-rise-alt{0%,35%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+
+/* Reserve real controls and authored captions. With a silent action reel
+   this sits on the lower edge of the pier, leaving the middle clear. */
+.fp-stage[data-captions=true] .battle{--battle-dock:calc(var(--dock) + clamp(68px,6.2vw,98px))}
+.battle-controls{
+  position:absolute;bottom:var(--battle-dock);
+  left:var(--hud-edge);right:var(--hud-edge);max-width:624px;margin-inline:auto;text-align:center;
+}
+.battle-status{
+  display:table;max-width:100%;margin:0 auto 8px;white-space:pre-wrap;
+  padding:4px 11px;font-size:clamp(13px,1.07vw,17px);font-weight:550;letter-spacing:.025em;
+  color:var(--fp-warm,#ffda9b);background:#141413bf;text-shadow:0 1px 3px #000;border-radius:4px;
+}
+.battle-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.8vw,12px);pointer-events:none}
+.battle .battle-keys button {
+  pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-sizing:border-box;min-width:44px;min-height:54px;padding:7px 8px;
+  border:1px solid #ffffff30;border-radius:12px;
+  color:var(--fp-text,#f5f5f7);background:#16181ec9;-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);
+  box-shadow:0 8px 22px #00000059;
+  font:inherit;font-size:clamp(14px,1.08vw,17px);font-weight:580;cursor:pointer;
+  transition:background .14s,border-color .14s,transform .1s;
+}
+.battle .battle-keys button[data-unbound=true]{border-style:dotted;opacity:.86}
+.battle .battle-keys .battle-icon{
+  width:18px;height:18px;flex:none;fill:none;stroke:var(--fp-accent,#5ac8fa);
+  stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;
+}
+.battle .battle-keys .battle-glyph{font-style:normal;font-size:15px;font-weight:650;color:var(--fp-accent,#5ac8fa);flex:none}
+.battle .battle-keys kbd {
+  display:inline-grid;place-items:center;min-width:23px;min-height:23px;padding:1px 5px;
+  font:600 13px/1.2 var(--fp-numbers,monospace);color:#f5f5f7;
+  border:1px solid #ffffff2e;border-radius:6px;background:#ffffff12;
+}
+.battle .battle-keys button:enabled:is(:hover,:focus-visible){border-color:var(--fp-accent,#5ac8fa);background:#0a84ff38}
+.battle .battle-keys button:is([data-phase=empty],[data-phase=cool]){
+  color:#98989f;background:#14161bb8;border-color:#ffffff1a;
+}
+.battle .battle-keys button:is([data-phase=empty],[data-phase=cool]) :is(kbd,.battle-icon,.battle-glyph){color:#8e8e93;stroke:#8e8e93}
+.battle .battle-keys button[data-phase=cool]{border-style:dashed}
+.battle .battle-keys button:is(:active,[data-phase=active]){
+  background:var(--hp-self);border-color:var(--hp-self);color:#062010
+}
+.battle .battle-keys button.battle-burst[data-phase=ready]{
+  color:#ffffff;background:#0a84ff;border-color:#70b8ff
+}
+.battle .battle-keys button:is(:active,[data-phase=active]) :is(kbd,.battle-icon,.battle-glyph),
+.battle .battle-keys button.battle-burst[data-phase=ready] :is(kbd,.battle-icon,.battle-glyph){color:inherit;stroke:currentColor;border-color:currentColor}
+
+/* The bridge contains pixels only. No widgets travel with a held frame. */
+.fp-stage[data-pending=true] :is(.fp-main,.fp-caption,.battle,.fp-zones),
+.fp-stage[data-resolving=true] :is(.fp-main,.fp-caption,.fp-playback,.battle,.fp-changes){visibility:hidden!important;pointer-events:none!important}
+.fp-stage[data-still=true] .fp-held-frame{opacity:.5}
+.fp-stage .fp-reel,.fp-stage video.fp-shot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fp-stage .fp-reel{z-index:0;isolation:isolate;overflow:hidden}
+.fp-stage video.fp-shot{object-fit:contain;object-position:center;opacity:0;z-index:2;background:var(--fp-ink,#141413)}
+.fp-stage video.fp-shot[data-shot=idle]{z-index:1}
+.fp-stage video.fp-shot[data-visible=true]{opacity:1}
+
+@media(max-width:600px){
+  .battle{--stat-top:max(55px,calc(env(safe-area-inset-top) + 45px));--hud-edge:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .battle-top{gap:10px}
+  .battle-stat b{font-size:12px;word-spacing:0}
+  .battle-meter{height:5px;margin-top:4px}
+  .battle-time{font-size:15px;padding:5px}
+  .battle-hit{top:calc(var(--stat-top) + 37px)}
+  .battle-warn{top:calc(var(--stat-top) + 38px);font-size:13px}
+  .battle .battle-keys button{gap:6px;font-size:14px}
+  .battle .battle-keys kbd{min-width:20px;min-height:21px;font-size:13px;padding:0 3px}
+}
+@media(max-width:440px) and (min-height:480px){
+  .battle .battle-keys button{flex-direction:column;min-height:60px;gap:3px}
+}
+@media(max-height:570px){
+  .battle{--stat-top:max(46px,env(safe-area-inset-top));--battle-dock:calc(var(--dock) + 5px)}
+  .fp-stage[data-combat=true][data-rail=false]:not([data-captions=true]) .battle{--battle-dock:max(9px,env(safe-area-inset-bottom))}
+  .fp-stage[data-captions=true] .battle{--battle-dock:calc(var(--dock) + 45px)}
+  .battle .battle-keys button{min-height:44px;padding-block:4px}
+  .battle-status{margin-bottom:4px;padding:2px 8px;font-size:12px}
+  .battle-warn{top:calc(var(--stat-top) + 35px);font-size:13px;padding:2px 7px}
+  .battle-time{font-size:16px;padding:4px 8px}
+  .battle-hit{top:calc(var(--stat-top) + 35px);font-size:16px}
+  .battle-stat b{font-size:12px}
+  .battle-meter{height:4px;margin-top:2px}
+}
+@media(max-height:440px){
+  .battle-controls{max-width:510px}
+  .battle .battle-keys button{font-size:14px;gap:5px}
+  .battle .battle-keys kbd{font-size:13px;min-height:20px}
+}
+@media(max-height:440px) and (min-width:520px){
+  /* Share a row instead of adding a second HUD line over the fighters. */
+  .battle-controls{
+    display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,2.45fr);
+    align-items:center;gap:10px;max-width:792px;
+  }
+  .battle-status{display:block;margin:0;padding:4px;white-space:normal;line-height:1.35}
+}
+@media(prefers-reduced-motion:reduce){.battle-meter i{transition:none}.battle-hit[data-flash]{animation:none}}

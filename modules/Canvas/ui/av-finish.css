@@ -1,0 +1,27 @@
+dialog.studio-av{width:min(940px,94vw);max-height:90vh;padding:0;overflow:auto;background:#1b1f1e;color:#e7ece5;border:1px solid #454b48;border-radius:14px;box-shadow:0 24px 80px #0008;color-scheme:dark;font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+.studio-av::backdrop{background:#080a09b5;backdrop-filter:blur(3px)}
+.studio-av *{box-sizing:border-box}
+.studio-av header,.studio-av footer{display:flex;align-items:center;gap:10px;padding:13px 16px}
+.studio-av header{border-bottom:1px solid #3b403c}
+.studio-av header strong{font-size:17px;flex:1}
+.studio-av footer{border-top:1px solid #3b403c;justify-content:flex-end}
+.studio-av button,.studio-av input,.studio-av select{font:inherit;background:#282f2c;border:1px solid #464e48;color:inherit;padding:7px 9px;border-radius:6px;min-width:0}
+.studio-av button{cursor:pointer}
+dialog.studio-av footer button.av-primary{background:#f5f5f5;border-color:#f5f5f5;color:#171717;font-weight:650}
+dialog.studio-av footer button.av-primary:not(:disabled):hover{background:#dedede;border-color:#dedede;color:#111}
+.studio-av button:disabled,.studio-av fieldset:disabled{opacity:.55;cursor:default}
+.studio-av .av-main{display:grid;grid-template-columns:minmax(260px,1fr) minmax(250px,35%)}
+.studio-av .av-main>section{min-width:0;padding:14px}
+.studio-av .av-watch{background:#111513;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.studio-av .av-video,.studio-av .av-audio{width:100%;max-height:38vh;background:#080b0a;border-radius:6px}
+.studio-av .av-source,.studio-av .av-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-av .av-source{grid-template-columns:1fr auto}
+.studio-av label{display:grid;gap:5px;font-size:12px;color:#bdc7bd;margin-bottom:10px}
+.studio-av label input,.studio-av label select{width:100%}
+.studio-av .av-hint,.studio-av .av-meta{color:#acb9ac;line-height:1.5;margin:6px 0}
+.studio-av .av-stats{font:12px ui-monospace,Menlo,monospace;color:#b4c6ae}
+.studio-av .av-status{flex:1;min-width:0;overflow-wrap:anywhere;color:#cad7c7}
+.studio-av a{color:#c9e3af}
+.studio-av fieldset{margin:0;padding:0;border:0}
+.studio-av [hidden]{display:none!important}
+@media(max-width:680px){.studio-av .av-main{grid-template-columns:1fr}.studio-av .av-video{max-height:22vh}.studio-av .av-watch{gap:3px}}

@@ -1,0 +1,5 @@
+.image-node-sheet .studio-body {display:grid;gap:8px}
+.image-node-reference,.image-node-preview {display:block;max-height:180px;max-width:100%;width:auto;object-fit:contain;align-self:start;justify-self:start;background:#354137;border:1px solid #586351;border-radius:6px}
+.image-node-preview{cursor:crosshair}.image-node-chip{width:52px;height:40px;vertical-align:middle;object-fit:contain;margin:2px 8px 2px 0;background:repeating-conic-gradient(#464a46 0% 25%,#303530 0% 50%) 50% / 12px 12px;border-radius:3px}
+.image-node-sheet label input[type=checkbox]{width:auto;align-self:flex-start}
+.image-node-sheet [hidden]{display:none!important}.image-node-sheet output{font-variant-numeric:tabular-nums;color:var(--mute)}

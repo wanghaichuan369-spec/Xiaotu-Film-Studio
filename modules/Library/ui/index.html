@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洗小土影视工作台 · 本地素材</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/library.css"><link rel="stylesheet" href="/stage.css"><link rel="stylesheet" href="/reel.css"><script defer src="/stage.js"></script><script defer src="/reel.js"></script><link rel="stylesheet" href="/settings.css"><script defer src="/settings.js"></script><script defer src="/library.js"></script><script defer src="/ambient.js"></script></head>
+<body data-view="stage">
+<div class="desk">
+<header class="top">
+  <div class="brand"><i></i>洗小土影视工作台</div>
+  <nav id="tabs" aria-label="素材视图"></nav>
+  <div class="right"><button id="files" data-icon="plus">添加文件</button><button id="allow" class="light" data-icon="folder-open">授权文件夹</button><button id="settings" aria-label="设置" title="设置" data-no-i18n data-icon="settings"><span>设置</span></button></div>
+</header>
+<main id="stageHome" aria-label="工作台首页">
+  <canvas id="signalField" aria-hidden="true"></canvas>
+  <section class="stageTitle">
+   <div class="stageKicker"><i></i><span id="stageStatus">本地素材</span></div>
+   <h1>创作足迹</h1><p class="stageMotto">从第一张草图，到最后一帧。</p>
+   <form id="stageFind" role="search"><span data-icon="search"></span><input type="search" id="stageQuery" placeholder="搜索本地素材、文件名或标签" autocomplete="off" aria-label="搜索本地素材"><button aria-label="搜索" data-icon="arrow-right"></button></form>
+  </section>
+  <nav class="routes" aria-label="创作快捷入口">
+    <h2>创作入口</h2>
+    <button data-room="Canvas"><img alt="" class="entryCover"><span>创作画布</span><i data-icon="arrow-up-right"></i></button>
+    <button data-room="Board"><img alt="" class="entryCover"><span>分镜</span><i data-icon="arrow-up-right"></i></button>
+    <button data-room="Sound"><img alt="" class="entryCover"><span>孙导音效</span><i data-icon="arrow-up-right"></i></button>
+  </nav>
+  <div id="portfolio" aria-label="创作足迹">
+    <section><div class="reelLegend"><button data-channel="image">画面</button><span id="imageTrail"></span><i></i></div><div class="strip" id="imageReel"></div></section>
+    <section><div class="reelLegend"><button data-channel="video">镜头</button><span id="videoTrail"></span><i></i></div><div class="strip" id="videoReel"></div></section>
+    <section class="waveRow"><div class="reelLegend"><button data-channel="audio">声音</button><span id="audioTrail" role="status">悬停随机试听</span></div>
+     <div class="waveArea"><button id="musicLine" aria-label="随机试听音乐"><canvas id="musicWave" aria-hidden="true"></canvas></button><button id="musicMute" aria-label="静音"></button></div>
+    </section>
+  </div>
+  <aside id="reelPreview" aria-hidden="true" hidden></aside>
+  <div class="homeBottom">
+    <div id="mediaTypes"></div>
+    <div class="stageTools">
+      <button id="editReel" data-icon="adjustments-horizontal">自定义展示</button><button id="stageSource" title="管理授权" data-icon="folders">管理授权</button>
+      <button id="motion" title="暂停动效" aria-label="暂停动效" data-icon="player-pause"></button>
+    </div>
+  </div>
+</main>
+<div class="workspace" hidden>
+<nav class="rail" aria-label="快捷工具">
+  <div><button id="quickAdd" data-icon="plus" title="添加素材" aria-label="添加素材"></button><button id="openList" data-icon="list-details" title="全部素材" aria-label="全部素材"></button><button id="sources" data-icon="folders" title="管理授权" aria-label="管理授权"></button><button id="reload" data-icon="refresh" title="重新检索" aria-label="重新检索"></button></div>
+  <button id="help" data-icon="info-circle" title="素材与隐私" aria-label="素材与隐私"></button>
+</nav>
+<div class="work">
+ <div id="overview">
+  <section class="headline"><div class="today"><strong>今天</strong><span id="today"></span></div><div id="totals"></div></section>
+  <div class="bodygrid">
+   <aside class="calendar glass">
+    <div class="sectiontitle"><h2><span id="month"></span> <small id="year"></small></h2><div class="controls"><button id="monthPrev" data-icon="chevron-left" aria-label="上个月"></button><button id="monthNext" data-icon="chevron-right" aria-label="下个月"></button></div></div>
+    <div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div id="days"></div>
+    <div class="legend"><span>今天</span><span>素材修改日</span><button id="resetMonth">本月</button></div>
+    <div class="sectiontitle"><h3>素材来源</h3><button id="manage">管理</button></div>
+    <div id="sourceCards"></div>
+   </aside>
+   <div class="middle">
+    <section class="matrix glass">
+     <div class="sectiontitle"><h2>素材分类</h2><button id="skills">技能文件</button><button id="browse">查看全部 <span>↗</span></button></div>
+     <div id="tiles"></div>
+    </section>
+    <div class="lower">
+     <section class="recent glass"><div class="sectiontitle"><h3>最近修改</h3><button id="allRecent" aria-label="查看最近修改" data-icon="arrow-up-right"></button></div><div id="recents"></div></section>
+     <section class="trend glass"><h3>近七天</h3><div id="weekly"></div><div id="chart"></div></section>
+    </div>
+   </div>
+  </div>
+ </div>
+ <section id="listing" class="glass" hidden>
+  <div class="sectiontitle"><h2 id="listTitle"></h2><button id="reset" data-icon="refresh">清除筛选</button></div>
+  <div class="filters"><select id="kind" aria-label="素材类型"></select><select id="scope" aria-label="素材来源"></select><select id="sort" aria-label="排列顺序"><option value="recent">最近修改</option><option value="name">按文件名</option><option value="size">按文件大小</option></select><button id="batch">多选整理</button></div>
+  <div id="chips"></div>
+  <div id="selection" hidden><button id="all">全选本页</button><span id="nSelected"></span><button id="collect" data-icon="bookmark">收藏</button><button id="unstar">取消收藏</button><button id="tagMany">添加标签</button></div>
+  <div id="rows"></div><div class="paging"><span id="count"></span><div><button id="prev" data-icon="chevron-left" aria-label="上一页"></button><span id="page"></span><button id="next" data-icon="chevron-right" aria-label="下一页"></button></div></div>
+ </section>
+</div>
+<aside id="inspector" class="glass">
+ <div class="banner"><div><h2 id="panelTitle">素材预览</h2><p id="status" role="status"></p></div><button id="mark" aria-label="收藏当前素材" data-icon="bookmark"></button></div>
+ <div class="detailBody">
+  <div id="orbit">
+   <div id="satellites"></div>
+   <button id="art" title="查看预览" aria-label="查看预览"></button>
+  </div>
+  <div id="meta"></div>
+  <div id="properties"></div>
+ </div>
+ <form id="find"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索素材或标签" aria-label="搜索素材或标签"><button data-icon="arrow-right" aria-label="开始搜索"></button></form>
+</aside>
+</div></div>
+<dialog id="sheet"><div class="sectiontitle"><h2 id="sheetTitle"></h2><button aria-label="关闭" id="close" data-icon="x"></button></div><div id="sheetBody"></div><div id="foot"></div><p role="alert" id="error"></p></dialog>
+<div id="notice" role="alert" hidden></div>
+</body></html>

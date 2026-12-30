@@ -1,0 +1,19 @@
+.walkConfig{margin:12px 0 6px;padding:10px;border:1px solid #3e5953;background:#1e302c;border-radius:7px}
+.walkConfig small{display:block;color:#abcbc1;line-height:1.55;font-size:11px;margin-top:6px}
+.walkConfig h4{margin:0 0 6px!important;color:#9ddac3}
+.walkConfig select{width:100%;min-width:0}
+.refBox{display:grid;gap:12px}
+.refTypes,.refOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.refTypes button{border-radius:6px;padding:8px 4px;background:#2f3638;color:#c5cecb;border:1px solid #414c4d}
+.refTypes .on{background:#513922;color:#ffd29e;border-color:#be8956}
+.refPreview{display:grid;place-items:center;background:#111516;border-radius:6px;overflow:hidden;height:clamp(150px,29vh,310px)}
+.refPreview canvas{width:100%;height:100%;min-height:0;object-fit:contain}
+.refTime,.refLock:not([hidden]){display:flex;align-items:center;gap:12px}
+.refTime input{flex:1;min-width:0;accent-color:var(--accent)}
+.refTime output,.refLock span,.refBox small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.refOptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.refOptions label{display:grid;gap:4px;color:#c1cfca;font-size:12px}
+.refOptions select{width:100%;min-width:0;font:13px var(--sans);color:var(--ink);background:#151a1b;border-radius:5px;padding:6px;border:1px solid #455154}
+.refNote{color:#aad8c7;font-size:12px}
+#cine [data-act="aiRef"]{background:#294a41;border-color:#3f7566;color:#b6efd8}
+@media(max-width:1080px){#cine .ciOut small{display:none}#cine .ciOut button{font-size:11px;padding:7px 5px}}

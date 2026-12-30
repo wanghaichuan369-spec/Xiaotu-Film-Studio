@@ -1,0 +1,32 @@
+.wb-extra-dialog { margin:auto; border:1px solid #ffffff27; border-radius:22px; background:radial-gradient(ellipse at 100% 0%,#382e5e 0%,transparent 60%),#17182c; color:#f0f2ff; width:min(750px,94vw); padding:0; color-scheme:dark; box-shadow:0 30px 120px #020313ab; font:13px/1.5 system-ui,sans-serif; max-height:92vh; }
+.wb-extra-dialog::backdrop { background:#08081bb3; backdrop-filter:blur(6px); }
+.wb-extra-dialog header,.wb-extra-dialog footer,.wb-extra-switch { display:flex;align-items:center;gap:9px; }
+.wb-extra-dialog header,.wb-extra-dialog footer {padding:14px 20px;}
+.wb-extra-dialog header {justify-content:space-between;border-bottom:1px solid #ffffff24}
+.wb-extra-dialog h2 {font-size:17px;font-weight:650;}
+.wb-extra-dialog footer {justify-content:flex-end;border-top:1px solid #ffffff24}
+.wb-extra-dialog button {font-size:13px; color:#e1e4f8;background:#ffffff0e;padding:7px 14px;border-radius:99px;cursor:pointer}
+.wb-extra-dialog button:hover {background:#ffffff22}
+.wb-extra-dialog .picked {background:#eff2ff;color:#17182c}
+.wb-extra-dialog .picked:hover {background:#fff}
+.wb-extra-dialog .wb-extra-save {background:#ff9a80;color:#2e1420;font-weight:650}
+.wb-extra-dialog .wb-extra-delete {margin-right:auto;color:#ffb4aa}
+.wb-extra-body {display:grid;grid-template-columns:186px minmax(0,1fr);max-height:calc(90vh - 143px); overflow:auto; overscroll-behavior:contain}
+.wb-extra-body aside {background:#11122566;padding:14px 10px;border-right:1px solid #ffffff24}
+.wb-extra-body aside button {width:100%;display:flex;align-items:center;gap:5px;justify-content:center;margin-bottom:8px}
+.wb-extra-body aside button:not(:first-child){display:block;text-align:left;border-radius:13px}
+.wb-extra-body aside button strong,.wb-extra-body aside button small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-extra-body aside button small {opacity:.76;margin-top:3px;}
+.wb-extra-body section {display:grid;gap:14px;align-content:start;padding:20px;min-width:0}
+.wb-extra-body label {display:flex;flex-direction:column;gap:5px;color:#cecfe6;font-size:12px}
+.wb-extra-body .wb-extra-check {flex-direction:row;align-items:center;gap:9px}
+.wb-extra-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wb-extra-body input:not([type=checkbox]),.wb-extra-body textarea,.wb-extra-body select {padding:9px 11px;background:#0b0c1b94;color:#f5f6ff;border:1px solid #ffffff24;border-radius:10px;width:100%;outline:none;font-size:13px}
+.wb-extra-body textarea {resize:vertical;font:12px/1.5 ui-monospace,monospace}
+.wb-extra-body input:focus,.wb-extra-body textarea:focus {border-color:#c2b3fa}
+.wb-extra-body summary {cursor:pointer;color:#dfdef6}
+.wb-extra-body details {border-top:1px solid #ffffff1f;padding-top:11px}
+.wb-extra-body details label {margin-top:12px}
+.wb-extra-body p {font-size:12px;line-height:1.65;color:#b2b3d0;margin-top:6px}
+.wb-extra-body [role=alert] {color:#ffb9a4}
+@media(max-width:570px){.wb-extra-body{display:block}.wb-extra-body aside{display:flex;overflow:auto;gap:9px}.wb-extra-body aside button{min-width:140px;max-width:160px;margin:0}}

@@ -1,0 +1,51 @@
+#cine {flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(278px,25vw,340px);background:#121617;--mint:#88d3bc}
+#cine .ciMain{min-width:0;min-height:0;display:flex;flex-direction:column;padding:0 18px 12px;overflow:auto}
+#cine aside{min-width:0;overflow-y:auto;background:var(--side);border-left:1px solid var(--edge);scrollbar-width:thin}
+#cine section{padding:13px 16px 16px;border-bottom:1px solid var(--edge)}
+#cine h3,#cine .ciTools,#cine .ciView header,#cine .ciTime,#cine .ciFoot,#cine .ciLine,#cine .ciOut{display:flex;align-items:center;gap:7px}
+#cine h3,#cine .ciView header,#cine .ciFoot{justify-content:space-between}
+#cine h3{margin:0 0 10px;font-size:13px}
+#cine small,#cine .ciHelp{font-size:11px;color:#a7b6b4;font-weight:400}
+#cine button{line-height:1.25;white-space:nowrap;border:1px solid #384042;border-radius:6px;font-size:12px;padding:7px 9px;background:#262c2d;transition:background .12s}
+#cine button:hover:not(:disabled){border-color:#ad8a66;background:#373532}
+#cine button.on,#cine button.drawing{color:#ffc790;border-color:#98663c;background:#543822;font-weight:600}
+#cine .ciModes,#cine .ciGlass,#cine .ciPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#cine .ciModes button{padding:8px 0}
+#cine .ciGlass{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#cine .ciGlass button{padding:7px 0;font:12px var(--mono)}
+#cine .ciPair{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:0}
+#cine label{display:block;min-width:0;color:#b1bdba;font-size:11px;margin-top:9px}
+#cine input:not([type=range]),#cine select,#cine textarea{display:block;width:100%;min-width:0;border:1px solid #384042;border-radius:5px;background:#111617;padding:6px 8px;color:var(--ink);font:13px/1.45 var(--sans)}
+#cine label input[type=number],#cine select{margin-top:4px;height:30px;font-variant-numeric:tabular-nums}
+#cine textarea{resize:vertical;font-size:12px;line-height:1.7}
+#cine .ciTools{min-height:48px}
+#cine .ciMode{color:var(--accent);font-size:12px;margin-left:5px}
+#cine .ciViews{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);flex:1;min-height:205px;gap:10px}
+#cine .ciView{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #333c3c;border-radius:8px;background:#0a0d0e}
+#cine .ciView header{height:39px;padding:0 12px;background:#1d2324;font-weight:550;font-size:12px}
+#cine .ciView header button,#cine .ciFoot button,#cine h3 button{color:var(--mint);padding:4px 5px;border:none;background:none}
+#cine .ciView>div{position:relative;flex:1;min-height:0}
+#cine canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:grab;touch-action:none}
+#cine canvas:active{cursor:grabbing}
+#cine #ciMap{background:#161d1e;object-fit:fill;cursor:move}
+#cine #ciMap.drawing{cursor:crosshair;outline:1px solid var(--mint);outline-offset:-1px}
+#cine .ciRead,#cine .ciFrame,#cine output{font:11px var(--mono);color:#bbcbc8;font-variant-numeric:tabular-nums}
+#cine .ciFoot{min-height:34px;margin-bottom:6px}
+#cine .ciTime{padding:10px 0 0;border-top:1px solid var(--edge)}
+#cine #ciPlay,#cine [data-cmd=parse]{background:var(--accent);border:1px solid var(--accent);color:#251708;font-weight:650;min-width:72px}
+#cine #ciPlay:hover,#cine [data-cmd=parse]:hover{background:#ffc689}
+#cine output{color:var(--ink);font-size:12px;margin-left:6px}
+#cine #ciTime{margin:6px 0 12px;width:100%;accent-color:var(--accent);min-height:18px;cursor:ew-resize}
+#cine .ciLine button{height:34px}
+#cine .ciOut{padding-top:10px}
+#cine [data-export=blend]{color:var(--mint)}
+.appbar nav button{white-space:nowrap}
+@media(max-width:1050px){.appbar{gap:14px}.appbar nav{gap:10px}.appbar .brand span{display:none}#cine .ciMain{padding:0 10px 10px}#cine section{padding:10px}#cine .ciViews{gap:6px}#cine .ciView header{padding:0 6px}#cine .ciOut small{display:none}}
+@media(max-width:875px){.appbar nav{gap:4px}.appbar nav button{font-size:12px}.appbar{gap:7px;padding:0 8px}.projectbar:has(+ #cine) .projectmeta{display:none}#cine{grid-template-columns:minmax(0,1fr) 235px}#cine .ciModes button{font-size:11px}#cine .ciRead{font-size:9px}#cine .ciHelp{font-size:10px}#cine .ciTools{gap:4px}#cine .ciTools button{padding:6px}#cine .ciFrame{display:none}}
+#cine .ciKeys{display:flex;gap:7px;align-items:center;font:12px var(--sans);color:#b6c7c3;margin:1px 0 10px}
+#cine .ciKeys button{padding:5px 8px}
+#cine .ciKeys #ciKey{width:67px;padding:3px 7px}
+#cine .ciMarks{position:relative;margin:-11px 10px 0;height:13px;flex:none}
+#cine .ciMarks button{position:absolute;transform:translateX(-50%);top:0;padding:0 2px;line-height:11px;font-size:11px;color:var(--mint);background:none;border:none}
+@media(max-height:675px){#cine .ciViews{min-height:180px}#cine .ciTools{min-height:38px}#cine .ciFoot{min-height:25px;margin-bottom:2px}#cine .ciTime{padding-top:3px}#cine .ciMain{padding-bottom:6px}#cine .ciKeys{margin-bottom:5px}}
+@media(max-width:930px){#cine .ciKeys small{display:none}}

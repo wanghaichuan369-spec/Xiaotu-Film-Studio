@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <title>学习 · 影像学习室</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23ed6336' width='32' height='32' rx='8'/%3E%3Cpath d='m6 23 10-15h4L10 23zm9 0 10-15h3L19 23z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/learning.css" /><script defer src="/learning.js"></script><script defer src="/app.js"></script>
+  <link rel="stylesheet" href="/online.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip">跳到学习内容</a>
+    <div class="appframe">
+      <aside id="rail">
+        <a class="brand" href="#/home"
+          ><span class="mark"><i></i><i></i></span
+          ><span>学习<small>影像学习室</small></span></a
+        >
+        <nav id="navigation" aria-label="学习导航"></nav>
+        <div class="railfoot"><span class="online-dot"></span>本机资料库</div>
+      </aside>
+      <button id="shade" aria-label="关闭导航" hidden></button>
+      <div class="workspace">
+        <header class="topbar">
+          <button
+            class="iconmobile iconbtn"
+            id="menubtn"
+            aria-label="展开导航"
+          ></button>
+          <div class="bread">
+            <b>学习空间</b><span>/</span><span id="crumb">今日学习</span>
+          </div>
+          <form id="searchform" role="search">
+            <label for="globalSearch" id="searchglyph"></label
+            ><input
+              id="globalSearch"
+              type="search"
+              placeholder="搜索课程、书籍"
+              autocomplete="off"
+              aria-label="搜索全部资料"
+            /><button
+              type="submit"
+              title="搜索"
+              aria-label="执行搜索"
+              class="search-go"
+            >
+              ↵</button
+            ><kbd>⌘ K</kbd>
+          </form>
+        </header>
+        <main tabindex="-1" id="main">
+          <div class="loading">正在打开本机学习资料…</div>
+        </main>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>删除这条记录？</h2>
+        <p>删除后无法恢复。</p>
+        <div class="actions">
+          <button value="cancel" autofocus>取消</button
+          ><button value="delete" class="primary">删除</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="imageDialog">
+      <button id="closeImage" class="iconbtn" aria-label="关闭大图">×</button
+      ><img id="largeImage" alt="知识卡图片大图" />
+    </dialog>
+  </body>
+</html>

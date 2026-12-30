@@ -1,0 +1,113 @@
+/* Two finite film strips, an audio lane and three project destinations. */
+#stageHome{--left:4.6%;--reelW:37.9%;--ice:#c8dcfa}
+.stageTitle{left:var(--left);top:14.7%;width:var(--reelW)}
+.stageTitle h1{font-weight:610;line-height:1.16;letter-spacing:.035em;font-size:clamp(34px,min(4.2vw,6.65vh),82px);margin:.21em 0 .13em}
+.stageMotto{font-size:clamp(12px,1.02vw,17px);letter-spacing:.08em;color:#b7c4d9;font-weight:400;line-height:1.7;margin-bottom:clamp(11px,2.2vh,28px)}
+#stageFind{width:89%;max-width:490px;height:clamp(36px,5.2vh,51px)}
+#stageFind input{font-size:clamp(12px,1vw,15px)}
+#portfolio{position:absolute;left:var(--left);width:var(--reelW);top:40.6%;bottom:15.6%;display:grid;grid-template-rows:1fr 1fr .88fr;gap:clamp(11px,2.2vh,30px)}
+#portfolio>section{display:flex;flex-direction:column;min-height:0;gap:clamp(4px,.93vh,12px)}
+#stageHome .reelLegend{display:flex;align-items:center;gap:10px;line-height:1.2}
+.reelLegend>i{height:1px;flex:1;max-width:76%;background:linear-gradient(90deg,#92b6da36,transparent)}
+#stageHome .reelLegend button{padding:0;border-radius:2px;letter-spacing:.08em;font-weight:520;font-size:clamp(12px,1vw,16px);color:#f0f4fc}
+.reelLegend span{font-size:11px;font-weight:400;letter-spacing:.035em;color:#98acc9;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:12px;max-width:79%;overflow:hidden;text-overflow:ellipsis}
+.strip{display:flex;align-items:center;min-height:0;width:100%;gap:clamp(4px,.45vw,9px);flex:1;perspective:660px;max-height:min(8.82vh,6.4vw)}
+#stageHome button.reelFrame{flex:var(--fl) 1 0;min-width:0;max-width:35%;height:calc(100% - 22% * var(--rank));position:relative;display:block;padding:0;transform:translateY(var(--drift)) rotateY(calc(-6deg * var(--rank)));overflow:hidden;isolation:isolate;border-radius:clamp(3px,.46vw,7px);box-shadow:0 5px 12px #0007;transition:transform .25s ease,box-shadow .24s}
+#stageHome button.reelFrame:after{content:"";position:absolute;inset:0;border:1px solid #d3e6ff38;border-radius:inherit;pointer-events:none;background:linear-gradient(175deg,#dbeaff10,transparent 34%,#0b13281f)}
+.reelFrame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 39%;background:#151d2a}
+#stageHome button.reelFrame.inFocus{transform:translateY(-3px) scale(1.13);z-index:3;box-shadow:0 0 0 1px #deedff94,0 8px 20px #050c1dbf,0 0 25px #8abaff42}
+.reelFrame i{display:grid;place-items:center;position:absolute;inset:auto auto 6px 6px;border:1px solid #fffa;width:19px;height:19px;background:#080d195e;color:white;border-radius:50%;backdrop-filter:blur(5px)}
+.reelFrame i svg{width:9px;height:9px;fill:#fff}
+#stageHome .trailCycle,#stageHome #musicMute{border:1px solid #ccddff40;background:#111929bd;padding:0;width:clamp(24px,2.12vw,34px);height:clamp(24px,2.12vw,34px);border-radius:50%;color:#c7d7ee;flex-shrink:0}
+#stageHome :is(.trailCycle,#musicMute):hover{color:white;background:#223049;border-color:#ddebff96}
+#stageHome .waveArea{flex:1;display:flex;align-items:center;gap:7px;min-height:0;max-height:10vh}
+#stageHome #musicLine{width:100%;height:100%;padding:0;border-radius:5px}
+#musicWave{display:block;width:100%;height:100%;min-height:10px;transition:filter .22s}
+#musicLine:is(:hover,.playing) #musicWave{filter:drop-shadow(0 0 5px #98cdffb0)}
+#musicMute[aria-pressed=true]{opacity:.65}
+#stageHome button.reelAdd{color:var(--ice);padding:12px 15px;border:1px dashed #b6d4ff50;border-radius:9px}
+#stageHome #reelPreview{position:absolute;left:44.1%;top:49.5%;transform:translateY(-50%);z-index:10;width:31.5%;pointer-events:none;box-shadow:0 30px 90px #020612c4,0 0 50px #799af52e;border:1px solid #e7f1ff63;padding:6px;background:#0a1121f5;border-radius:15px;overflow:hidden;animation:thumbnail-enter .17s ease-out}
+#reelPreview img,#reelPreview video{display:block;object-fit:contain;background:#060910;width:100%;min-height:130px;max-height:53vh;border-radius:10px}
+.rpInfo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 9px 6px}
+.rpInfo strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpInfo small{font-size:11px;white-space:nowrap;color:var(--ice)}
+@keyframes thumbnail-enter{from{opacity:0;transform:translateY(-48%) scale(.98)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+#stageHome .routes{left:77.2%;width:18.3%;top:49.8%;gap:clamp(12px,2.5vh,33px)}
+#stageHome .routes h2{font-size:clamp(15px,1.32vw,21px);letter-spacing:.09em}
+#stageHome .routes button{display:flex;position:relative;align-items:flex-end;justify-content:space-between;isolation:isolate;overflow:hidden;height:clamp(70px,14vh,190px);border-radius:clamp(10px,1.04vw,19px);padding:clamp(10px,1.2vw,20px);background:#151d2a;box-shadow:0 8px 32px #0003;color:white;font-weight:550;letter-spacing:.06em;font-size:clamp(14px,1.18vw,21px)}
+.entryCover,.routes button:after{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.entryCover{z-index:-2;object-fit:cover;transition:transform .5s cubic-bezier(.25,.8,.3,1)}
+.routes button:after{content:"";z-index:-1;background:linear-gradient(0deg,#020610d1 0%,#04080e78 26%,transparent 68%);border:1px solid #e8f2ff32}
+.routes button:hover:after{border-color:#edf4ffa6}
+.routes button:hover .entryCover{transform:scale(1.07)}
+#stageHome .routes i{color:#fff;width:26px;height:26px;background:#090e1569;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff46}
+.routes i svg{width:15px;height:15px}
+#stageHome .homeBottom{left:var(--left);right:4.45%;bottom:3.6%;padding-top:clamp(12px,2vh,26px);border-top:1px solid #d6e8ff17}
+#stageHome .homeBottom #editReel{padding:8px 14px;background:#91bfff19;border:1px solid #cce0ff36;border-radius:22px;color:#d4e3fa}
+#stageHome .homeBottom #editReel:hover{background:#a4c8f831}
+#reelEditor{position:fixed;inset:0;width:min(838px,92vw);height:min(735px,90vh);max-width:96vw;max-height:93vh;margin:auto;flex-direction:column;gap:11px;overflow:hidden;padding:21px;border:1px solid #ceddff39;border-radius:20px;color:#ecf2fe;background:#101828;box-shadow:0 28px 94px #03091599}
+#reelEditor[open]{display:flex}
+#reelEditor::backdrop{background:#01030d99;backdrop-filter:blur(12px)}
+#reelEditor :is(.editHead,.editLine,#reelVolume,footer,#reelTabs){display:flex;align-items:center;gap:9px}
+#reelEditor .editHead strong{font-weight:610;font-size:19px;margin-right:auto;letter-spacing:.04em}
+#reelEditor button,#reelEditor input{color:#dce6fc;background:#ffffff09;border:1px solid #d4e5ff21;padding:7px 13px;font-size:13px;line-height:1.35}
+#reelEditor button:hover{background-color:#8cb1f428}
+#reelEditor #leaveReel{padding:4px 9px;font-size:19px;background:none;border:none}
+#reelEditor #saveReel,#reelEditor #reelFiles,#reelEditor #reelTabs button[aria-pressed=true]{background:#e5edff;color:#141c29}
+#reelEditor .editNote,#reelEditor #reelGuide,#reelEditor #reelMessage{font-size:12px;color:#b6c3d9}
+#reelEditor .editLine label{display:inline-flex;align-items:center;gap:6px;color:#d6e4ff}
+#reelEditor #reelGuide{margin-left:auto}
+#reelEditor #reelEmpty,#reelEditor #nextReel,#reelEditor #prevReel{padding:5px 11px;font-size:12px}
+#reelEditor #reelFilter{flex:1;padding:9px 13px}
+#reelEditor #reelSelection{display:flex;align-items:center;min-height:89px;gap:8px;overflow:auto;border-radius:10px;background:#03081560;padding:6px 7px}
+#reelEditor #reelChoices{margin:0 -3px;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(113px,1fr));align-content:start;gap:7px;overflow:auto;min-height:70px;padding:2px}
+#reelEditor .reelChoice{width:100%;min-width:0;display:flex;flex-direction:column;position:relative;gap:3px;max-width:177px;flex-shrink:0;align-items:center;justify-content:center;border-radius:9px;padding:4px}
+#reelEditor #reelSelection button{width:104px}
+.reelChoice img{width:100%;object-fit:cover;height:69px;border-radius:6px}
+#reelSelection img{height:48px}
+.reelChoice svg{margin:12px;color:#c8d9f6}
+.choiceName{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#reelEditor #reelChoices .reelChoice[aria-pressed=true]{box-shadow:0 0 0 1.5px #98c3ff;background-color:#4673a141}
+.reelChoice .order,.removeMark{position:absolute;top:7px;color:#fff;padding:3px 6px;background:#070f1edb;font:11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:6px}
+.reelChoice .order{left:7px}.removeMark{right:7px}
+#reelChoices p,#reelSelection p{font-size:13px;padding:10px;color:#a5b7cc;grid-column:1/-1}
+#reelMessage{flex:1}
+@media(max-width:1080px){
+ #stageHome{--left:3.9%;--reelW:39.5%}
+ .stageTools,#mediaTypes{gap:11px}
+ #stageHome #stageFind{width:98%}
+ #stageHome .homeBottom button{font-size:11px}
+ #stageHome .homeBottom svg{width:14px;height:14px}
+ #stageHome .routes{left:76.5%;width:19.5%}
+ #stageHome .routes i{width:20px;height:20px}
+ html[lang=en] #stageHome .homeBottom button:not(#motion) svg{display:none}
+ .reelFrame i{width:14px;height:14px;bottom:4px;left:4px}
+ #portfolio{top:41.5%;bottom:14%}
+}
+@media(max-height:680px){
+ .stageTitle{top:15.6%}.stageMotto{margin-bottom:9px}
+ .stageTitle h1{font-size:min(4.45vw,5.9vh)}
+ #portfolio{top:42.5%;bottom:14.4%;gap:11px}
+ #stageHome .homeBottom{bottom:2.75%;padding-top:9px}
+ #reelEditor{padding:14px;gap:7px}
+ #stageFind{height:35px}
+ #reelEditor .editNote{display:none}
+}
+@media(max-height:515px){.stageMotto{display:none}#portfolio{top:41.5%;bottom:15%}#stageHome .homeBottom{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){#stageHome .reelFrame,#reelPreview,.entryCover{animation:none!important;transition:none!important}}
+
+
+#stageHome .routes button .entryCover{transform:scale(1.19)}
+#stageHome .routes button:hover .entryCover{transform:scale(1.26)}
+#stageHome .routes button[data-room=Board] .entryCover{transform:scale(1.25)}
+#stageHome .routes button[data-room=Board]:hover .entryCover{transform:scale(1.32)}
+#stageHome .routes button:after{border-radius:inherit}
+#stageHome .routes button{clip-path:inset(0 round clamp(10px,1.04vw,19px))}
+#stageHome .homeBottom button{font-weight:500}
+@media(min-width:1160px){.reelLegend span{font-size:12px}}
+
+/* No example footage is needed to start a local portfolio. */
+#stageHome .routes button[data-room=Canvas]{background:radial-gradient(ellipse at 67% 10%,#50988b55,transparent 64%),linear-gradient(145deg,#293c65,#0e1c31)}
+#stageHome .routes button[data-room=Board]{background:repeating-linear-gradient(110deg,transparent 0 25px,#a0827540 25px 27px),linear-gradient(128deg,#35202b,#944b31)}
+#stageHome .routes button[data-room=Sound]{background:repeating-radial-gradient(ellipse at 85% 45%,#7d70b427 0 2px,transparent 3px 16px),linear-gradient(125deg,#191d30,#564476)}
+#art>svg{width:38%;height:38%;color:#e0ebfc}

@@ -1,0 +1,132 @@
+/* The embedded desktop canvas uses the same neutral shell as the local editor. */
+.studio-root[data-studio-view=canvas][data-chrome-tone=dark]{
+    --studio-shell-bg:#181818!important;--desktop-titlebar-background:#181818!important;
+    --studio-nav-chip:#2c2c2c;
+}
+.studio-root[data-studio-view=canvas][data-chrome-tone=dark] .studio-sidebar{
+    --studio-sidebar-surface:#181818!important;--studio-nav-chip:#2c2c2c!important;
+    background:#181818!important
+}
+.studio-root[data-studio-view=canvas][data-chrome-tone=dark] .desktop-titlebar{background:#181818!important}
+.studio-root[data-studio-view=canvas] .wb-tools button{
+    border:1px solid transparent;background:none;opacity:.91;border-radius:9px;padding:6px 10px
+}
+.studio-root[data-studio-view=canvas] .wb-tools button:hover{background:#9992;opacity:1}
+.studio-root[data-studio-view=canvas] .wb-tools button:last-child{background:#f3f3f3;color:#141414;opacity:1;border-radius:20px}
+.studio-root[data-studio-view=canvas] .wb-tools button[data-wb-api]{border:1px solid #8884;border-radius:18px;background:#8881}
+.studio-root:has(.wb-dock) :is(.left-toolbar-dock-side,.left-toolbar-dock-bottom,[data-canvas-top-navbar]),
+.studio-nav:has(.wb-shortcuts)>:not(.wb-shortcuts),
+.studio-sidebar:has(.wb-shortcuts) .studio-sidebar-brand-version{display:none!important}
+.studio-sidebar:has(.wb-shortcuts) .studio-sidebar-header{padding-top:10px;padding-bottom:10px}
+.studio-sidebar:has(.wb-shortcuts) .studio-nav{border-bottom:1px solid #8882;padding-bottom:18px;margin-bottom:8px}
+.wb-shortcuts .studio-nav-item{height:37px!important;gap:12px}
+.wb-shortcuts .studio-nav-item:first-child{background:rgba(137,137,137,.12);border-radius:10px}
+.wb-shortcuts .studio-nav-ic{display:flex;align-items:center;justify-content:center}
+.wb-shortcuts .studio-nav-label{font-size:13px;font-weight:500}
+.studio-root[data-chrome-tone=dark] .wb-shortcuts .studio-nav-item{color:#e8e8e8}
+.studio-root:has(.wb-dock) [data-canvas-world-grid]{opacity:.42!important}
+.studio-root:has(.wb-dock) [data-canvas-bg][style*="background-color: rgb(0, 0, 0);"]{background-color:#0f0f0f!important}
+.studio-root:has(.wb-dock) :is([data-canvas-bottom-left-dock], .fixed[data-canvas-viewport-bar]){
+    left:auto!important;right:17px!important;bottom:18px!important;transition:none!important
+}
+.studio-root:has(.wb-dock) [data-canvas-viewport-bar]{
+    border:1px solid #8883;border-radius:20px;background:#202020f5;padding:9px 13px;color:#e7e7e7
+}
+.studio-root:has(.wb-dock) [data-canvas-viewport-bar] svg{color:#c8c8c8}
+.studio-root:has(.wb-dock) [data-canvas-viewport-bar] :is([data-toolbar-active=true],button:hover) svg{color:#fff}
+.studio-root:has(.wb-dock) [data-canvas-minimap] .canvas-minimap-surface{margin-left:auto}
+.wb-welcome{
+    position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);color:#f3f3f3;text-align:center;
+    display:flex;align-items:center;flex-direction:column;pointer-events:none;white-space:nowrap;
+    user-select:none;-webkit-user-select:none
+}
+.wb-welcome h2{font-size:23px;letter-spacing:.01em;font-weight:600;line-height:1.4;margin:15px 0 8px}
+.wb-welcome p{font-size:12px;line-height:1.65;opacity:.57;margin:0}
+.wb-welcome.wb-light{color:#171717}
+.wb-dock{
+    --plate:#212121;--ink:#f3f3f3;--muted:#a4a4a4;--line:#ffffff17;
+    pointer-events:none;position:absolute;inset:0;z-index:57;
+    container-type:inline-size;color:var(--ink)
+}
+.wb-dock>*{pointer-events:auto}
+.wb-view-actions,.wb-entry,.wb-composer,.wb-dock button,.wb-type{display:flex;align-items:center}
+.wb-dock button{justify-content:center;cursor:pointer;padding:0}
+.wb-view-actions{
+    position:absolute;top:15px;right:16px;padding:3px;gap:1px;background:var(--plate);
+    border-radius:22px;border:1px solid var(--line)
+}
+.wb-view-actions button{height:31px;width:32px;color:var(--ink);border-radius:18px}
+.wb-view-actions button:hover{background:#8883}
+.wb-composer{
+    position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+    width:min(482px,calc(100% - 492px));gap:10px;height:46px
+}
+.wb-add{width:43px;height:43px;background:var(--ink);color:var(--plate);flex-shrink:0;border-radius:50%;box-shadow:0 2px 14px #0002}
+.wb-add:hover{transform:scale(1.05)}
+.wb-entry{
+    border-radius:25px;gap:12px;flex:1;min-width:0;height:100%;background:var(--plate);
+    padding:6px 7px 6px 17px;border:1px solid var(--line);box-shadow:0 4px 18px #0002
+}
+.wb-entry:focus-within{border-color:#8889}
+.wb-type{gap:6px;position:relative;font-size:12px;white-space:nowrap;color:var(--ink)}
+.wb-type select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;color-scheme:dark}
+.wb-type:focus-within{outline:1px solid var(--muted);outline-offset:3px;border-radius:3px}
+.wb-entry textarea{
+    padding:2px 0;height:26px;line-height:22px;overflow:auto;resize:none;
+    min-width:0;flex:1;outline:none;background:transparent;border:none;
+    color:var(--ink);font-size:13px;user-select:text;-webkit-user-select:text;scrollbar-width:none
+}
+.wb-entry textarea::placeholder{color:var(--muted);opacity:1}
+.wb-submit{width:31px;height:31px;flex-shrink:0;background:var(--ink);color:var(--plate);border-radius:50%}
+html[data-chat-canvas-yield=true] .studio-root:has(.wb-dock) :is([data-canvas-bottom-left-dock],.fixed[data-canvas-viewport-bar]){
+    right:calc(var(--sketch-chat-sidebar-width) + 17px)!important
+}
+html[data-chat-sidebar-open=true]:not([data-chat-canvas-yield=true]) .studio-root:has(.wb-dock) :is([data-canvas-bottom-left-dock],.fixed[data-canvas-viewport-bar],.wb-view-actions,.wb-composer){display:none!important}
+.studio-root[data-studio-view=canvas] .desktop-titlebar-controls{padding-right:8px}
+@container(max-width:360px){.wb-composer,.wb-view-actions{display:none}}
+.wb-submit:disabled{background:#8882;color:var(--muted);cursor:default}
+.studio-root[data-chrome-tone=light] .wb-dock{--plate:#fafafa;--ink:#202020;--muted:#6d6d6d;--line:#0002}
+.studio-root[data-chrome-tone=light]:has(.wb-dock) [data-canvas-viewport-bar]{background:#fff;color:#252525}
+.studio-root[data-chrome-tone=light]:has(.wb-dock) [data-canvas-viewport-bar] svg{color:#444}
+@container (max-width:860px){
+    .wb-composer{left:14px;transform:none;width:min(460px,calc(100% - 265px))}
+}
+@container (max-width:570px){
+    .wb-composer{bottom:65px;width:calc(100% - 28px)}
+}
+@media(max-width:950px){
+    .studio-root[data-studio-view=canvas] .wb-tools{gap:3px}
+    .studio-root[data-studio-view=canvas] .wb-tools button{padding:5px 7px;font-size:11px}
+}
+@media(max-width:770px){.wb-tools button svg{display:none}}
+[data-workbench-create=true].sketch-menu.canvas-command-menu{
+    border-radius:15px!important;border:1px solid #ffffff1a!important;
+    background:#222!important;box-shadow:0 14px 42px #0007!important;padding:0!important
+}
+[data-workbench-create=true].sketch-menu .sketch-menu-inner{padding:5px;gap:0}
+[data-workbench-create=true].sketch-menu .sketch-menu-item{
+    padding:0 10px!important;min-height:37px!important;height:37px!important;gap:11px!important;
+    color:#eee!important;border-radius:9px!important;flex-shrink:0
+}
+[data-workbench-create=true].sketch-menu .sketch-menu-item:hover{background:#ffffff10!important}
+[data-workbench-create=true].sketch-menu .sketch-menu-item-icon-box{
+    width:21px!important;height:21px!important;background:none!important;color:#ddd!important;border:none!important;box-shadow:none!important
+}
+[data-workbench-create=true].sketch-menu .sketch-menu-item-icon-box svg{width:16px!important;height:16px!important}
+[data-workbench-create=true].sketch-menu .sketch-menu-item-description{display:none!important}
+[data-workbench-create=true].sketch-menu .sketch-menu-item-label{font-weight:450!important;font-size:13px!important;color:inherit}
+[data-workbench-create=true].sketch-menu [data-testid=canvas-model-settings]{border-top:1px solid #ffffff13;margin-top:4px}
+dialog.wb-files{background:#202020;border-radius:20px}
+dialog.wb-files :is(input,select){background:#191919}
+dialog.wb-files button{background:#ffffff06;border-color:#ffffff1a}
+dialog.wb-files button:enabled:hover{background:#ffffff12}
+dialog.wb-files .wb-kinds button>svg:first-child{color:#ddd}
+dialog.wb-files button.wb-connect{background:#eee;color:#222}
+dialog.wb-files button.wb-connect:hover{background:white}
+dialog.wb-files :is(small,p){color:#aaa}
+
+.wb-keys .wb-keygrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-height:min(54vh,480px)}
+.wb-keys .wb-keygrid>div,.wb-keys .wb-keygrid label{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:13px;padding:6px 3px;border-bottom:1px solid #ffffff10}
+.wb-keys .wb-keygrid select,.wb-keys .wb-keygrid kbd{background:#333;border:1px solid #ffffff23;border-radius:6px;padding:3px 8px;font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eee}
+.wb-keys>input{width:100%;margin-bottom:12px}
+.wb-keys small{color:#aaa}

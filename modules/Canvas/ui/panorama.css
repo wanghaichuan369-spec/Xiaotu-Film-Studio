@@ -1,0 +1,1 @@
+.pano-view{width:100%;max-height:46vh;object-fit:contain;touch-action:none;cursor:grab;background:#151915}.pano-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pano-view+p{color:var(--mute);font-size:12px}

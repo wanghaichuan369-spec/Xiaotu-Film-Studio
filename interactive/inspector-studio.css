@@ -1,0 +1,199 @@
+/* The inspector is an editing surface, independent of media playback. */
+#app #inspector{
+  --inset:clamp(13px,1.15vw,18px);
+  --well:color-mix(in srgb,var(--bg) 68%,var(--panel));
+  --edge:color-mix(in srgb,var(--line) 86%,var(--muted));
+  padding:0 var(--inset) 24px;
+  scroll-padding-block:56px 20px;
+  scrollbar-color:var(--line) transparent;
+  scrollbar-gutter:stable;
+  color:var(--text);
+}
+#app #inspector :is(p,small){color:var(--muted);line-height:1.55}
+#app #inspector .property-tabs{
+  position:sticky;top:0;z-index:4;margin:0 calc(-1 * var(--inset)) 13px;
+  gap:6px;padding:5px var(--inset) 0;
+  background:var(--panel);border-bottom:1px solid var(--line);
+}
+#app #inspector .property-tabs button{
+  display:flex;gap:5px;min-width:0;padding:0 2px;min-height:38px;
+  background:none;color:var(--muted);font-size:12px;font-weight:500;
+}
+#app #inspector .property-tabs button:hover{color:var(--text)}
+#app #inspector .property-tabs [aria-pressed=true]{color:var(--accent)}
+#app #inspector .property-tabs [aria-pressed=true]:after{inset-inline:5px;height:2px}
+#app #inspector .node-info{min-height:24px;margin-bottom:8px}
+#app #inspector .node-info>b{color:var(--text);font-weight:550;font-size:12px}
+#app #inspector .node-info svg{color:var(--accent)}
+#app #inspector .start-label{background:var(--accent-bg);border-radius:4px;color:var(--accent);padding:1px 7px}
+#app #inspector :is(.field,.slot-title,.lane label,.screen-key,.qte-enable){color:var(--muted)}
+#app #inspector .field{min-width:0;margin-top:13px;gap:6px}
+#app #inspector :is(input,select,textarea):not([type=checkbox],[type=range]){
+  min-width:0;max-width:100%;border-radius:5px;border-color:var(--line);
+  background:var(--well);color:var(--text);padding:7px 9px;
+  font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums;
+}
+#app #inspector :is(input,select,textarea):not([type=checkbox],[type=range]):hover{border-color:var(--edge)}
+#app #inspector :is(input,select,textarea):not([type=checkbox],[type=range]):focus{
+  border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 10%,transparent)
+}
+#app #inspector textarea{line-height:1.75;min-height:70px;resize:vertical}
+#app #inspector .node-title-line{display:block}
+.node-title-line>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app #inspector #nodeTitle{font-size:16px;font-weight:550;line-height:1.45;padding-block:6px}
+.inspector-location,.battle-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.inspector-location.single{grid-template-columns:minmax(0,1fr)}
+#app #inspector .inspector-location select{padding-inline:6px;font-size:12px}
+#app #inspector .battle-mode{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+#app #inspector .battle-mode .field{margin-top:11px}
+#app #inspector :is(.battle-mode,.reaction-settings) :is(select,input[type=number]){height:33px;padding:5px 7px}
+#app #inspector .divider{background:var(--line);margin:16px 0}
+#app #inspector :is(button.tiny,button.plain){color:var(--muted)}
+#app #inspector button.tiny:hover{color:var(--text);background:var(--line)}
+#app #inspector [data-do=duplicate],#app #inspector [data-do=removeNode]{font-size:12px;padding:6px 8px}
+#app #inspector .caption-launch{min-height:29px;margin:6px 0 0}
+#app #inspector .caption-launch small{font-size:11px}
+#app #inspector .studio-poster{
+  position:relative;border-radius:6px;background:var(--bg);overflow:hidden;display:grid;
+  place-items:center;aspect-ratio:2.05;min-height:0;max-height:153px;padding:0;
+  box-shadow:0 0 0 1px var(--line);
+}
+#app #inspector .studio-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#app #inspector .studio-poster span{
+  width:max-content;max-width:100%;position:absolute;display:flex;align-items:center;justify-content:center;gap:4px;
+  padding:5px 6px;bottom:7px;right:7px;border-radius:4px;background:#100e0bd9;color:var(--text);
+}
+#app #inspector .studio-poster:hover span{color:var(--accent)}
+#app #inspector .studio-poster:hover{box-shadow:0 0 0 1px var(--accent)}
+#app #inspector .seq-editor{border-top:1px solid var(--line);padding-top:11px;gap:8px}
+#app #inspector .seq-editor>.row:first-child>span:first-child{font-size:13px;font-weight:600;color:var(--text)}
+#app #inspector .seq-clip{gap:3px}
+#app #inspector .seq-clip select,#app #inspector .seq-add select{font-size:12px;padding:6px}
+#app #inspector .seq-clip .seq-index{
+  color:var(--accent);background:var(--soft);border-color:var(--line);width:27px;min-width:27px;
+  font-size:12px;font-variant-numeric:tabular-nums;
+}
+#app #inspector .seq-clip button.tiny,#app #inspector .seq-clip .seq-space{width:22px;height:28px}
+#app #inspector .seq-clip button.tiny{padding:2px}
+#app #inspector .seq-clip button.tiny svg{width:15px;height:15px}
+#app #inspector .seq-clip button[data-do=clipRemove]:hover{color:var(--danger)}
+#app #inspector .clip-trim{align-self:flex-start;max-width:100%;margin:0;line-height:1.45;padding:0 4px}
+#app #inspector .clip-trim span{overflow:hidden;text-overflow:ellipsis}
+#app #inspector :is(.seq-hotspot-btn,.lane-edit,.slot-cut){
+  color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
+  background:var(--accent-bg);border-radius:5px;
+}
+#app #inspector :is(.seq-hotspot-btn,.lane-edit,.slot-cut):hover{border-color:var(--accent)}
+#app #inspector .lane{background:var(--soft);border-color:var(--line);margin:7px 0;border-radius:6px}
+#app #inspector .lane[open]{border-color:var(--edge)}
+#app #inspector .lane summary{min-height:41px}
+#app #inspector .lane .lane-pct,.lane output{color:var(--accent)}
+#app #inspector .lane .lane-settings :is(input[type=number],select){font-size:12px;padding:6px}
+#app #inspector .audio-lanes{border:0;padding-top:0;margin-top:10px}
+#app #inspector .audio-lanes>.row{margin:0}
+#app #inspector .audio-lanes>small{margin-top:13px}
+#app #inspector [data-pane=rules]{padding-top:4px}
+#app #inspector .rules .sub{color:var(--text)}
+#app #inspector .exit-config{
+  background:var(--soft);padding:10px;margin:10px 0;border:1px solid var(--line);
+  border-radius:7px;scroll-margin-block-start:8px;
+}
+#app #inspector .exit-config:focus-within{border-color:var(--edge)}
+#app #inspector .exit-config b{color:var(--text);font-weight:600}
+#app #inspector .exit-config>*+*{margin-top:8px}
+#app #inspector .exit-config .rules .sub{color:var(--muted)}
+#app #inspector .rule{grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr) minmax(0,.95fr) 21px;gap:4px}
+#app #inspector .rule :is(select,input){font-size:12px;padding:6px 2px}
+#app #inspector .rule button.tiny{width:21px}
+#app #inspector .screen-key select{font-size:12px;padding:6px}
+#app #inspector summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* Nine short selectors above one real editor. Each state has a text label
+   as well as a visual marker. The selected source is always full width. */
+#app #inspector :is(.battle-sources,.studio-fold){
+  margin:13px 0 0;padding:0;border:0;background:none;
+  border-top:1px solid var(--line);border-radius:0;
+}
+#app #inspector :is(.battle-sources,.studio-fold)>summary{
+  display:flex;align-items:center;gap:6px;min-height:40px;list-style:none;cursor:pointer;
+}
+#app #inspector :is(.battle-sources,.studio-fold)>summary::-webkit-details-marker{display:none}
+#app #inspector :is(.battle-sources,.studio-fold)>summary svg{color:var(--muted)}
+#app #inspector :is(.battle-sources,.studio-fold)[open]>summary svg{transform:rotate(90deg);color:var(--accent)}
+#app #inspector .battle-sources>summary small{color:var(--accent)}
+#app #inspector .battle-sources>.row{margin:-1px 0 6px}
+#app #inspector .role-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+}
+#app #inspector .role-grid button{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+  min-width:0;gap:3px;text-align:left;justify-content:stretch;align-items:center;
+  padding:6px 7px;border:1px solid var(--line);border-radius:5px;
+  background:var(--soft);font-variant-numeric:tabular-nums;
+}
+#app #inspector .role-grid button b{font-size:12px;font-weight:500;line-height:1.35;white-space:nowrap}
+#app #inspector .role-grid button kbd{
+  font:500 10px/14px ui-monospace,monospace;min-width:15px;padding:0 2px;
+  text-align:center;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+}
+#app #inspector .role-grid button small{
+  grid-area:2/1/3/-1;display:flex;align-items:center;gap:5px;line-height:1.3;
+  font-size:11px;font-weight:400;color:var(--muted)
+}
+.role-grid small i{width:6px;height:6px;border-radius:50%;border:1px solid var(--faint);flex-shrink:0}
+.role-grid [data-binding="已绑定"] small i{background:var(--accent);border-color:var(--accent)}
+#app #inspector .role-grid [data-binding="空位"]{background:transparent;border-style:dashed;color:var(--muted)}
+#app #inspector .role-grid :is([data-binding="越界"],[data-binding="失效"]) small{color:var(--danger)}
+.role-grid :is([data-binding="失效"],[data-binding="越界"]) small i{background:var(--danger);border-color:var(--danger)}
+#app #inspector .role-grid [data-binding="较长"] small{color:var(--accent)}
+#app #inspector .role-grid button:hover{border-color:var(--edge);background:var(--raised)}
+#app #inspector .role-grid button[aria-pressed=true]{
+  background:var(--accent-bg);border:1px solid var(--accent);color:var(--accent)
+}
+#app #inspector .role-grid [aria-pressed=true] small{color:var(--text)}
+#app #inspector .battle-source-list{display:block;margin:8px 0 5px}
+#app #inspector .battle-source{
+  display:grid;gap:8px;grid-template-columns:minmax(0,1fr);padding:10px;
+  background:var(--soft);border:1px solid var(--line);border-radius:6px;
+  color:var(--text);font-size:13px;font-variant-numeric:tabular-nums;
+}
+#app #inspector .battle-source[hidden]{display:none!important}
+.slot-title,.slot-pick,.slot-tools{display:flex;align-items:center;gap:5px;min-width:0}
+.slot-title{justify-content:space-between}
+#app #inspector .battle-source .battle-cut-time{
+  font-size:11.5px;text-align:right;color:var(--muted);line-height:1.45;font-variant-numeric:tabular-nums;
+}
+#app #inspector .battle-source:is(.invalid,.too-long) .battle-cut-time{color:var(--accent)}
+#app #inspector .slot-pick select{padding:5px 6px;flex:1 1 auto;font-size:12px}
+#app #inspector .slot-pick .tiny{width:26px;height:28px}
+#app #inspector .slot-pick .tiny svg{width:16px;height:16px}
+#app #inspector .slot-pick [data-do=battleClear]:hover{color:var(--danger)}
+#app #inspector .slot-tools{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:7px}
+#app #inspector .slot-tools button{height:38px;min-height:38px;max-width:none;width:100%;padding:0 5px;aspect-ratio:auto;font-size:12px}
+#app #inspector .slot-tools .studio-poster span{inset:0;margin:auto;color:var(--text);height:24px}
+#app #inspector .slot-tools .slot-cut{gap:5px;white-space:normal;line-height:1.4}
+#app #inspector .slot-tools .slot-cut svg{width:15px;height:15px}
+#app #inspector .slot-tools .cut-set{border-color:var(--accent)}
+#app #inspector .slot-warning{font-size:11.5px;color:var(--accent)}
+#app #inspector .battle-play-notes{margin-top:6px}
+#app #inspector .battle-play-notes>summary{font-size:12px;color:var(--muted)}
+#app #inspector .battle-play-notes>summary:hover{color:var(--accent)}
+#app #inspector .battle-play-notes small{margin-top:5px}
+#app #inspector .studio-fold{margin-top:10px}
+#app #inspector .studio-fold>summary small{font:500 12px/1.5 ui-monospace,monospace}
+#app #inspector .reaction-settings{margin-top:6px;padding:0;border:0}
+#app #inspector .reaction-settings>div{gap:6px 9px}
+#app #inspector .reaction-settings .field{margin-top:2px}
+#app #inspector .combat-keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#app #inspector .reaction-settings .combat-keys select{padding-inline:5px}
+.exit-controls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.icon-picker-row{display:flex;gap:5px;align-items:center;min-width:0}
+.icon-picker-row select{flex:1;min-width:0}
+.icon-picker-row .icon-custom-input{width:68px;flex:none;text-align:center}
+.combat-btn-custom{display:grid;gap:5px;padding:8px;background:var(--soft);border:1px solid var(--line);border-radius:8px}
+.combat-btn-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr);gap:5px}
+@media(max-width:1180px){
+  #app #inspector{--inset:13px}
+  #app #inspector .role-grid button{padding-inline:5px}
+  .exit-controls-grid,#app #inspector .combat-keys{grid-template-columns:minmax(0,1fr)}
+}

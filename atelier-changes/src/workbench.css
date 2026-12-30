@@ -1,0 +1,37 @@
+.desktop-titlebar-controls>.desktop-titlebar-btn,.desktop-window-resize-edge{display:none!important}
+.wb-tools,.wb-files>div,.wb-tools button,.wb-files button{display:flex;align-items:center;gap:6px}
+.wb-tools,.wb-tools button{user-select:none;-webkit-user-select:none;-webkit-app-region:no-drag}
+.wb-tools button,.wb-files button{font-size:12px;line-height:1.25;padding:5px 10px;border:1px solid #9891ba42;border-radius:20px;white-space:nowrap;color:inherit;background:#8880c013}
+.wb-tools button:hover,.wb-files button:enabled:hover{background:#9584e13a}
+.wb-tools button:disabled,.wb-files button:disabled{opacity:.48}
+.wb-files{position:fixed;margin:auto;max-width:min(560px,87vw);width:550px;background:linear-gradient(145deg,#282842,#141326);color:#fff;border:1px solid #ffffff29;border-radius:20px;padding:22px;box-shadow:0 20px 80px #08081966}
+.wb-files::backdrop{background:#040415a6;backdrop-filter:blur(9px)}
+.wb-files>div{gap:10px;margin:8px 0 13px;justify-content:space-between}.wb-files p{color:#c5c4de;line-height:1.6;font-size:13px;margin:9px 0}
+.wb-files input,.wb-files select{color:inherit;padding:9px 11px;border:1px solid #ffffff27;background:#141429;border-radius:10px}
+.wb-files input{flex:1}.wb-files .wb-item{width:100%;gap:12px;border:0;border-bottom:1px solid #ffffff18;border-radius:6px;font-size:14px;padding:10px 6px;text-align:left}
+.wb-item span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.wb-item small{display:block;color:#bebadd}.wb-files section{overflow:auto;max-height:48vh}
+.wb-files img{width:44px;height:38px;object-fit:cover;border-radius:5px}.wb-status{position:fixed;z-index:999999;top:55px;left:50%;transform:translateX(-50%);border:1px solid #ffffff29;background:#292740;color:white;box-shadow:0 5px 24px #1112;padding:10px 18px;font-size:13px;border-radius:20px;pointer-events:none}
+
+.studio-root[data-chrome-tone="dark"]{--studio-shell-bg:#111124!important;--desktop-titlebar-background:#111124!important}
+.studio-root[data-chrome-tone="dark"] .studio-sidebar{--studio-sidebar-surface:linear-gradient(170deg,#19172e,#16132a 47%,#142935)!important;--studio-nav-chip:#383255}
+.studio-root[data-chrome-tone="dark"] .desktop-titlebar{background:linear-gradient(110deg,#19172e,#101120 55%,#362031)!important}
+.wb-tools button:last-child{background:linear-gradient(125deg,#ffbe88,#ed789a);color:#24162a;border-color:#ffffff42;font-weight:600}
+@media(max-width:1000px){.wb-tools button{font-size:11px;padding:5px 8px}}
+
+[data-workbench-create=true]>.sketch-menu-inner{max-height:inherit;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+[data-workbench-create=true].canvas-command-menu{background:linear-gradient(145deg,#28263d,#181727);color:#fcfbff;box-shadow:0 16px 42px #06061085;border:1px solid #ffffff28}
+[data-workbench-create=true] .sketch-menu-item{color:#f5f5ff}
+[data-workbench-create=true] .sketch-menu-item-description{color:#c6c4de}
+[data-workbench-create=true] .sketch-menu-item:hover{background:#64569369}
+[data-workbench-create=true] .sketch-menu-item-icon-box{color:#d1c5ff;background-color:#9281cb30}
+.wb-tools button[data-wb-api]{padding-inline:11px;border:1px solid #ab98f988}
+.wb-models{width:505px}.wb-models .wb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.wb-models .wb-kinds button{border-radius:14px;display:flex;gap:10px;font-size:14px;height:61px;padding:12px}
+.wb-kinds span,.wb-existing span{flex:1;text-align:left;overflow-wrap:anywhere;min-width:0}
+.wb-kinds button>svg:first-child{color:#fcb295}
+.wb-models>div strong{font-size:17px}
+.wb-models .wb-connect,.wb-models .wb-connect:hover{background:#e9e4ff;color:#282441;padding:9px 13px;font-size:13px}
+.wb-existing>div{display:flex;align-items:center;gap:5px;border-bottom:1px solid #ffffff24;padding:9px 0;font-size:13px}
+.wb-existing small{display:block;color:#c3bddb}
+button.wb-model-entry{width:100%;text-align:left;flex-shrink:0;font-size:12px;padding:8px 10px;font-weight:500;color:inherit;grid-column:1/-1;border-radius:8px;background:#9480ec20}
+button.wb-model-entry:hover{background:#9980ec44}

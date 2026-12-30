@@ -1,0 +1,99 @@
+/* The source and destination monitors share the same matte and transport
+   hierarchy as the action trimmer. A single amber edge marks the live side. */
+#modal:has(.cut-editor,.battle-trim) .modal-body{padding:17px 20px 0}
+#modal :is(.cut-editor,.battle-trim){
+  color:var(--text);font-variant-numeric:tabular-nums;min-width:0;
+  --cut-well:color-mix(in srgb,var(--bg) 75%,var(--panel));
+  --cut-dark:#0c0c0b;
+}
+#modal .cut-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#modal .cut-pair>div{min-width:0}
+#modal .cut-pair .row{min-height:34px;margin:0 0 9px}
+#modal .cut-pair .row:last-child{margin:7px 0 0}
+#modal .cut-pair strong,#modal .cut-pair .truncate{white-space:nowrap}
+#modal .cut-pair .truncate,#modal .bc-total{color:var(--muted);font-size:12px}
+#modal .cut-pair div:first-child>.row:first-child strong::before,
+#modal .cut-pair div:nth-child(2)>.row:first-child strong::before{
+  padding:2px 5px;margin-right:6px;background:var(--raised);
+  color:var(--accent);border:1px solid var(--line);border-radius:3px;
+  font:600 11px/1 ui-monospace,monospace;
+}
+#modal .cut-pair div:first-child>.row:first-child strong::before{content:"A"}
+#modal .cut-pair div:nth-child(2)>.row:first-child strong::before{content:"B"}
+#modal .cut-editor .cut-target{flex:1;font-size:12px;min-width:0;padding:5px 7px}
+#modal .cut-editor .cut-frame,#modal .battle-trim .bc-video{
+  display:block;width:100%;aspect-ratio:16/9;max-height:39dvh;object-fit:contain;
+  border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--cut-dark);
+}
+#modal .cut-editor .cut-frame:empty{display:grid;place-items:center}
+#modal .cut-editor .cut-frame:empty:after{content:"暂无接入画面";color:var(--muted)}
+#modal .cut-editor .cut-frame :is(video,img){display:block;width:100%;height:100%;object-fit:contain}
+#modal .cut-editor[data-side=source] .cut-pair>div:first-child .cut-frame,
+#modal .cut-editor[data-side=next] .cut-next{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#modal :is(.cut-editor,.battle-trim) :is(.cut-note,.hint,small){font-size:12px;color:var(--muted);line-height:1.65}
+#modal .cut-note{margin:14px 0 0}
+#modal :is(.cut-editor,.battle-trim) output{
+  white-space:nowrap;font:500 12px/1.5 ui-monospace,monospace;
+  min-width:69px;text-align:right;color:var(--accent);
+}
+#modal :is(.cut-editor,.battle-trim) input[type=range]{
+  flex:1;min-width:50px;accent-color:var(--accent);padding:0;margin:0;
+  height:13px;cursor:pointer;box-shadow:none;
+}
+#modal :is(.cut-editor,.battle-trim) :is(input,select):not([type=range]){
+  background:var(--cut-well);color:var(--text);border-color:var(--line);
+  border-radius:4px;font-variant-numeric:tabular-nums;
+}
+#modal :is(.cut-editor,.battle-trim) :is(input,select):focus{
+  border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 11%,transparent)
+}
+#modal :is(.cut-editor,.battle-trim) button:not(.primary){
+  min-height:31px;padding:5px 10px;font-size:12px;
+  background:var(--raised);border:1px solid var(--line);border-radius:5px;color:var(--text)
+}
+#modal :is(.cut-editor,.battle-trim) button:not(.primary):hover{border-color:var(--muted)}
+#modal :is(.cut-editor,.battle-trim) :is(.cut-range,.cut-play,.bc-test):not(.primary){
+  color:var(--accent);background:var(--accent-bg);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))
+}
+#modal .cut-editor .cut-fields,#modal .battle-trim .bc-fields{
+  border-top:1px solid var(--line);padding-top:14px;margin-top:14px;display:grid;
+  gap:8px 12px;align-items:end;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;
+}
+#modal .cut-editor .cut-fields label,#modal .battle-trim .bc-fields label{
+  min-width:0;display:grid;gap:5px;color:var(--muted);font-size:12px;
+}
+#modal .cut-editor .cut-fields input,#modal .battle-trim .bc-fields input{margin:0;padding:6px 8px;font-size:14px}
+#modal .cut-editor .cut-info,#modal .battle-trim .bc-note{
+  color:var(--text);line-height:1.5;font-size:13px;min-height:20px;margin:12px 0;
+}
+#modal .cut-editor .hint{padding:10px 0 14px;margin:0}
+#modal .battle-trim .bc-footer,#modal .cut-editor>.row.wrap{
+  background:var(--panel);padding-block:12px;position:sticky;bottom:0;z-index:3;
+  border-top:1px solid var(--line);gap:7px;
+}
+#modal .battle-trim .bc-footer{margin-top:12px}
+#modal .battle-trim .bc-video{margin:10px 0}
+#modal .battle-trim .bc-window{
+  position:relative;overflow:visible;border-radius:3px;height:19px;background:var(--cut-well);
+  margin:12px 7px 7px;box-shadow:0 0 0 1px var(--line);touch-action:none;user-select:none;cursor:crosshair;
+}
+.bc-window i{position:absolute;inset-block:0;pointer-events:none;border-block:1px solid var(--accent);background:var(--accent-bg)}
+#modal .bc-window [data-handle]{
+  position:absolute;top:-3px;bottom:-3px;width:14px;transform:translateX(-50%);
+  cursor:ew-resize;display:grid;place-items:center
+}
+.bc-window [data-handle]::after{content:"";height:100%;width:8px;border-radius:2px;background:var(--accent)}
+.bc-window [data-handle]:hover::after{background:var(--text)}
+.bc-head{position:absolute;top:0;bottom:0;width:1px;background:var(--text);pointer-events:none}
+#modal .battle-trim .bc-scrub button{font-size:11px;min-width:41px;padding:4px 6px}
+#modal .bc-fields .bc-in{grid-column:2;grid-row:1}
+#modal .bc-fields .bc-out{grid-column:4;grid-row:1}
+#modal :is(.cut-editor,.battle-trim) button:disabled{pointer-events:none;opacity:.42}
+@media(max-width:730px){
+  #modal:has(.cut-editor,.battle-trim) .modal-body{padding:14px 13px 0}
+  #modal .cut-pair{grid-template-columns:minmax(0,1fr);gap:10px}
+  #modal .cut-pair .cut-frame{max-height:25dvh}
+  #modal .cut-editor .cut-fields,#modal .battle-trim .bc-fields{grid-template-columns:minmax(0,1fr) auto}
+  #modal .bc-fields .bc-out{grid-column:2;grid-row:2}
+  #modal .cut-editor>.row.wrap{gap:5px}
+}

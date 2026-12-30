@@ -1,0 +1,13 @@
+dialog.sun-photo{width:min(1100px,92vw);height:min(760px,88vh);max-width:96vw;max-height:94vh;padding:0;border-radius:14px;border:1px solid #47515a;background:#15191c;color:#e8ecee;box-shadow:0 28px 85px #0009;font:13px -apple-system,BlinkMacSystemFont,sans-serif;}
+dialog.sun-photo[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;}
+.sun-photo::backdrop{background:#090c10b8}
+.sun-photo header,.sun-photo footer,.sun-photo-tools,.sun-photo-resize{display:flex;align-items:center;gap:8px}
+.sun-photo header,.sun-photo footer,.sun-photo-tools{padding:11px 15px;flex-wrap:wrap}
+.sun-photo header{border-bottom:1px solid #353c42}.sun-photo header strong{font-size:16px}.sun-photo header span,.sun-photo-tip{color:#aeb9bf}
+.sun-photo .sun-photo-tools{row-gap:5px}.sun-photo footer{border-top:1px solid #353c42}.sun-photo-tip{margin-right:auto}
+.sun-photo button,.sun-photo input,.sun-photo select{background:#242b30;color:#edf1f3;border:1px solid #404a52;padding:4px 8px;border-radius:6px;font:inherit;height:28px;box-sizing:border-box}
+.sun-photo button{cursor:pointer}.sun-photo button:disabled{opacity:.38}.sun-photo button[aria-pressed=true],.sun-photo button.sun-photo-primary{background:#e4ac79;color:#201914;border-color:#e4ac79}
+.sun-photo input[type=number]{width:60px}.sun-photo input[type=color]{width:32px;padding:2px}.sun-photo input:not([type]){width:110px}
+.sun-photo-stage{position:relative;flex:1;min-height:65px;display:grid;place-items:center;background:#101316;overflow:hidden}
+.sun-photo-box{position:relative;background:repeating-conic-gradient(#333 0% 25%,#404040 0% 50%) 0 0/16px 16px}
+.sun-photo-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.sun-photo-box canvas:last-child{cursor:crosshair}

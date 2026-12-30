@@ -1,0 +1,23 @@
+洗小土影视工作台 · 学习离线字幕翻译模型
+
+本目录包含 OPUS-MT 的英译中与中译英两组 Marian 模型，来源为 Helsinki-NLP 研究组及 OPUS-MT 项目贡献者。ONNX 转换与整数量化由 Xenova 发布。两份转换模型卡均指向各自的 Helsinki-NLP 原模型，没有另列许可条款。
+
+本分发采用原模型的 Apache License 2.0 许可。完整条款见 LICENSE-Apache-2.0.txt。中译英原模型也提供 CC BY 4.0 许可选项。工作台只选取运行所需的 INT8 编码器、合并解码器、词表、分词模型和配置，按翻译方向调整目录结构，未修改所选文件字节。manifest.json 记录文件、大小、SHA-256 与下载版本。
+
+英译中
+原模型与许可说明
+https://huggingface.co/Helsinki-NLP/opus-mt-en-zh/tree/dcdcca7f4944ca7a5672326a4a2e5d9f832ead7a
+ONNX 转换版本
+https://huggingface.co/Xenova/opus-mt-en-zh/tree/046f55aec303cdee3e0318604406d4df20f1e8ea
+
+中译英
+原模型与许可说明
+https://huggingface.co/Helsinki-NLP/opus-mt-zh-en/tree/98e1ce19b0864c30237324fcf01b91217f3b81e1
+ONNX 转换版本
+https://huggingface.co/Xenova/opus-mt-zh-en/tree/39d480d52a9ea3065a1f117adfe4dbc55de10e6f
+
+参考文献
+Jörg Tiedemann et al. (2024). Democratizing neural machine translation with OPUS-MT.
+Language Resources and Evaluation. https://doi.org/10.1007/s10579-023-09704-w
+
+机器译文可能误解人名、专业词汇、口语或上下文。请结合原始字幕核对。

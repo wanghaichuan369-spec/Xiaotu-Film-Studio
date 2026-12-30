@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="qdm-app-cursor">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Canvas · 洗小土影视工作台</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #09090b; }
+
+        /* JS 未挂载前只垫底色。跳动 Logo 在画布框 CanvasBootSplash 里播。 */
+        .art-loader-container {
+            position: fixed;
+            inset: 0;
+            background-color: #09090b;
+            z-index: 9999;
+        }
+
+        .art-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div class="art-loader-container" role="status" aria-label="Loading Resources">
+            <div class="art-status">Loading Resources</div>
+        </div>
+    </div>
+    <script type="module" src="/src/bootstrap.ts"></script>
+</body>
+</html>

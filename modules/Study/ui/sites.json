@@ -1,0 +1,110 @@
+[
+  {
+    "title": "中国大学 MOOC",
+    "url": "https://www.icourse163.org/course/detail.htm?cid=1449623161",
+    "group": "影视课程",
+    "desc": "《一刻钟：理解影视视听语言》从镜头和声音开始。"
+  },
+  {
+    "title": "学堂在线",
+    "url": "https://www.xuetangx.com/",
+    "group": "影视课程",
+    "desc": "搜索视听语言、影视鉴赏与纪录片创作课程。"
+  },
+  {
+    "title": "新片场",
+    "url": "https://www.xinpianchang.com/",
+    "group": "影视课程",
+    "desc": "观摩国内创作人的短片、广告和幕后制作。"
+  },
+  {
+    "title": "达芬奇官方培训",
+    "url": "https://www.blackmagicdesign.com/cn/products/davinciresolve/training",
+    "group": "影视课程",
+    "desc": "学习剪辑、调色、合成和声音后期。"
+  },
+  {
+    "title": "英国电影协会 BFI",
+    "url": "https://www.bfi.org.uk/resources-events-teachers/resources-teachers",
+    "group": "影视课程",
+    "desc": "电影教育、课堂案例与作品分析资源。"
+  },
+  {
+    "title": "Coursera",
+    "url": "https://www.coursera.org/specializations/the-art-of-visual-storytelling/",
+    "group": "影视课程",
+    "desc": "用镜头构图、剪辑和运动讲故事。"
+  },
+  {
+    "title": "StudioBinder Film School",
+    "url": "https://www.studiobinder.com/online-film-school/",
+    "group": "影视课程",
+    "desc": "分镜、摄影机调度和导演方法的视频课程。"
+  },
+  {
+    "title": "Pinterest",
+    "url": "https://www.pinterest.com/",
+    "group": "社区与视频",
+    "desc": "查找视觉灵感、服装造型和美术参考。"
+  },
+  {
+    "title": "X",
+    "url": "https://x.com/",
+    "group": "社区与视频",
+    "desc": "关注摄影师、导演和技术团队的创作动态。"
+  },
+  {
+    "title": "YouTube",
+    "url": "https://www.youtube.com/",
+    "group": "社区与视频",
+    "desc": "检索访谈、拉片、摄影与灯光实操。"
+  },
+  {
+    "title": "CineMaterial",
+    "url": "https://www.cinematerial.com/",
+    "group": "高清海报",
+    "desc": "按片名和年份比较电影海报与国际版本。"
+  },
+  {
+    "title": "IMP Awards",
+    "url": "https://www.impawards.com/welcome.html",
+    "group": "高清海报",
+    "desc": "查看电影海报设计、系列海报和历年档案。"
+  },
+  {
+    "title": "FilmGrab",
+    "url": "https://film-grab.com/",
+    "group": "电影参考图",
+    "desc": "按电影找剧照，研究构图、色彩和光线。"
+  },
+  {
+    "title": "ShotDeck",
+    "url": "https://shotdeck.com/",
+    "group": "电影参考图",
+    "desc": "按景别、色彩、场景等条件检索电影画面。"
+  },
+  {
+    "title": "提示工程指南",
+    "url": "https://www.promptingguide.ai/zh",
+    "group": "提示词与工具",
+    "desc": "中文提示设计方法、示例和练习。"
+  },
+  {
+    "title": "prompts.chat",
+    "url": "https://prompts.chat/",
+    "group": "提示词与工具",
+    "desc": "浏览社区分享的提示词，按使用场景查找范例。"
+  },
+  {
+    "title": "Midjourney 提示指南",
+    "url": "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics",
+    "group": "提示词与工具",
+    "desc": "了解图像提示词的写法和组织方式。"
+  },
+  {
+    "title": "MOKE AIGC",
+    "url": "https://www.mokeaigc.ai/",
+    "group": "提示词与工具",
+    "desc": "查看视觉创作工具和 MCP 相关资源。"
+  }
+]

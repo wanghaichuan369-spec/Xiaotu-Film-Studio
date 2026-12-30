@@ -1,0 +1,137 @@
+{
+  "methods": [
+    {
+      "id": "practice-arrival-wide",
+      "title": "先看清两人之间的距离",
+      "category": "景别",
+      "sourceId": "card-arrival",
+      "sourceTitle": "等人时，画框里要留下什么？",
+      "locator": "原创示例",
+      "insight": "同一张长椅能给观众一个估计距离的参照。",
+      "exercise": "用固定远景同时框住长椅和两人，标出先到的人与走来的人。",
+      "check": "只看第一秒，能否指出谁在等、谁在靠近？",
+      "tags": [
+        "长椅",
+        "等候",
+        "走来",
+        "靠近"
+      ],
+      "patch": {
+        "size": "wide",
+        "composition": "balance",
+        "space": "open",
+        "motion": "static"
+      },
+      "practiceScene": "greeting"
+    },
+    {
+      "id": "practice-arrival-space",
+      "title": "在来人一侧留空",
+      "category": "构图",
+      "sourceId": "card-arrival",
+      "sourceTitle": "等人时，画框里要留下什么？",
+      "locator": "原创示例",
+      "insight": "人物偏向画框一侧时，空出来的一侧可以容纳即将进入的人。",
+      "exercise": "把等候者放在画面的三分之一处，调整机位，让来人从较空的一侧进入。",
+      "check": "入画前后的空白如何变化？两人的轮廓是否一直容易分辨？",
+      "tags": [
+        "等候",
+        "入画",
+        "留白",
+        "走近"
+      ],
+      "patch": {
+        "size": "full",
+        "composition": "thirds",
+        "space": "two_shot",
+        "motion": "static"
+      },
+      "practiceScene": "greeting"
+    },
+    {
+      "id": "practice-table-pair",
+      "title": "同一画面里的两种反应",
+      "category": "机位",
+      "sourceId": "card-answer",
+      "sourceTitle": "桌边的回答",
+      "locator": "原创示例",
+      "insight": "两人同框时，观众能同时看到一个人提出问题，另一个人保持沉默。",
+      "exercise": "从桌侧取一个双人中景，微调机位，让两人的脸和桌边都清楚可见。",
+      "check": "两个人是否互相遮挡？观众能否认出他们坐在桌子的哪一边？",
+      "tags": [
+        "两人",
+        "桌边",
+        "对话",
+        "沉默"
+      ],
+      "patch": {
+        "size": "medium",
+        "position": "side",
+        "space": "two_shot",
+        "composition": "balance"
+      },
+      "practiceScene": "dialogue"
+    },
+    {
+      "id": "practice-table-pause",
+      "title": "慢半拍再回答",
+      "category": "节奏",
+      "sourceId": "card-answer",
+      "sourceTitle": "桌边的回答",
+      "locator": "原创示例",
+      "insight": "停留在听者身上，可以让观众先看到他对问题的反应。",
+      "exercise": "把第二格改成听者的近景。在他回答前留出一秒，再试试只留半秒。",
+      "check": "哪一个停顿更像是在认真考虑？写下你看见的表情或动作。",
+      "tags": [
+        "回答",
+        "犹豫",
+        "沉默",
+        "停顿"
+      ],
+      "patch": {
+        "size": "medium_close",
+        "position": "three_quarter",
+        "composition": "eyeroom",
+        "cutType": "hold",
+        "motion": "static"
+      },
+      "practiceScene": "dialogue"
+    }
+  ],
+  "sources": [
+    {
+      "id": "card-arrival",
+      "title": "等人时，画框里要留下什么？",
+      "type": "原创练习卡",
+      "coverage": "内置示例",
+      "anchor": "本卡及下方关联练习",
+      "insight": "让观众先看到等待者和周围的参照物，再观察来人进入画面后，哪块空地发生了变化。",
+      "exercise": "画两格同一地点的分镜，第一格交代位置，第二格强调来人的方向。",
+      "tags": [
+        "等候",
+        "入画",
+        "空间"
+      ],
+      "pages": 0,
+      "collection": "分镜入门",
+      "paths": []
+    },
+    {
+      "id": "card-answer",
+      "title": "桌边的回答",
+      "type": "原创练习卡",
+      "coverage": "内置示例",
+      "anchor": "本卡及下方关联练习",
+      "insight": "试着让观众在说话的人与听话的人之间转移注意力。焦点可以落在两人的关系上，也可以落在一个迟疑的表情上。",
+      "exercise": "先画一格桌边双人镜头，再补一格听者的反应。比较两格分别传达了哪些信息。",
+      "tags": [
+        "桌边",
+        "对话",
+        "观察"
+      ],
+      "pages": 0,
+      "collection": "分镜入门",
+      "paths": []
+    }
+  ]
+}

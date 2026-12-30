@@ -1,0 +1,154 @@
+/* Editor-only interface. No global theme, editor or player control overrides. */
+#fg-dialog,#fg-invite{
+  --fg-border:#41403d;--fg-dim:#b8b6b2;
+  color:var(--text);background:#21201e;line-height:1.55;
+  border:1px solid var(--fg-border);border-radius:14px;
+  font:inherit;font-size:13px;box-shadow:0 18px 70px #0008;overscroll-behavior:contain;
+}
+#fg-dialog{width:min(800px,94vw);max-height:91dvh;padding:0;overflow:auto}
+#fg-dialog::backdrop{background:#0d0d0ca8;backdrop-filter:blur(3px)}
+#fg-dialog[data-view=exercise],#fg-dialog[data-view=finish]{width:min(600px,94vw)}
+:is(#fg-dialog,#fg-invite) :is(h2,h3,h4,p){margin:0}
+:is(#fg-dialog,#fg-invite) h2{font-size:16px;font-weight:600}
+:is(#fg-dialog,#fg-invite) h3{font-size:19px;line-height:1.55;font-weight:600;letter-spacing:.01em}
+#fg-heading:focus{outline:0}
+:is(#fg-dialog,#fg-invite) :is(small,p){color:var(--fg-dim);line-height:1.75}
+:is(#fg-dialog,#fg-invite) small{font-size:12px}
+:is(#fg-dialog,#fg-invite) button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:33px;
+  font:inherit;font-weight:500;padding:6px 11px;border:1px solid var(--fg-border);
+  color:#dedddb;background:#2c2b29;border-radius:7px;white-space:normal;line-height:1.4;
+  cursor:pointer;transition:color .12s,background-color .12s,border-color .12s;
+}
+:is(#fg-dialog,#fg-invite) :is(button,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+:is(#fg-dialog,#fg-invite) button:hover{background:#3b3a37;border-color:#5e5c58;color:#fff}
+:is(#fg-dialog,#fg-invite) button:disabled{opacity:.42;pointer-events:none}
+:is(#fg-dialog,#fg-invite) button.fg-primary{background:var(--accent);border-color:transparent;color:#31230c;font-weight:600}
+:is(#fg-dialog,#fg-invite) button.fg-primary:hover{background:#efca90;color:#251907}
+:is(#fg-dialog,#fg-invite) :is(button.fg-plain,button.fg-icon){background:none;border-color:transparent;color:#b9b7b4;padding-inline:6px}
+:is(#fg-dialog,#fg-invite) :is(button.fg-plain,button.fg-icon):hover{background:#ffffff0c;color:#fff}
+:is(#fg-dialog,#fg-invite) button.fg-icon{margin-left:auto;flex:none;min-height:27px;width:28px;height:28px;padding:0}
+:is(#fg-dialog,#fg-invite) svg{flex:none}
+:is(#fg-dialog,#fg-invite) .fg-line,.fg-head,.fg-home-foot{display:flex;align-items:center;gap:9px}
+#fg-invite{
+  position:fixed;bottom:70px;left:calc((100% + var(--left,0px) - var(--right,0px))/2);transform:translateX(-50%);
+  z-index:15;width:min(315px,94vw);max-height:min(240px,72dvh);overflow:auto;padding:11px 15px 15px;
+  box-shadow:0 12px 43px #0008;border:1px solid #575551;
+}
+#fg-invite b{font-size:14px;display:flex;gap:7px;align-items:center}
+#fg-invite b svg,.fg-head>svg,.fg-top>svg{color:var(--accent)}
+#fg-invite p{margin:3px 0 11px;font-size:12px}
+#fg-invite .fg-line:last-child button{flex:1}
+.fg-head{padding:12px 18px;position:sticky;top:0;z-index:2;background:#22211f;border-bottom:1px solid #393735}
+.fg-hero{position:relative;isolation:isolate;padding:25px;overflow:hidden;background:#21201e}
+.fg-hero:after{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.fg-hero:after{content:"";background:linear-gradient(90deg,#191817fb 0%,#191817d1 38%,#1918172a 70%);z-index:-1}
+#fg-dialog .fg-hero h3{font-size:23px;line-height:1.5;color:#eeeeed;text-shadow:0 1px 5px #0f0f0e}
+#fg-dialog .fg-hero p{color:#cac9c7;margin:6px 0 17px;text-shadow:0 1px 4px #0f0f0e}
+#fg-dialog .fg-hero .fg-primary{min-height:37px;padding-inline:15px}
+#fg-dialog .fg-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:17px 20px 11px}
+#fg-dialog button.fg-entry{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;padding:13px 11px;font-size:14px}
+#fg-dialog button.fg-entry span{flex:1}
+#fg-dialog button.fg-entry small{display:block;font-size:11px;font-weight:400;margin-top:2px;line-height:1.6}
+.fg-entry svg:first-child{color:#f4be71}
+.fg-entry:nth-child(2) svg:first-child{color:var(--accent)}
+.fg-entry:nth-child(3) svg:first-child{color:#bfbebb}
+.fg-entry svg:last-child{color:#a8a6a1}
+#fg-dialog .fg-route{padding:0 23px 14px;color:var(--fg-dim);font-size:12px}
+.fg-route summary{cursor:pointer;width:fit-content;color:#c3c2bf}
+.fg-route summary:hover{color:var(--accent)}
+#fg-dialog .fg-route p{margin-top:7px}
+.fg-catalog{border-top:1px solid #393835;padding:14px 23px 5px;font-size:14px;justify-content:space-between}
+.fg-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:7px 17px 15px}
+.fg-topics section+section{border-left:1px solid #3a3936;padding-left:10px}
+#fg-dialog .fg-topics h4{font-size:12px;color:#b8b6b2;font-weight:500;margin:0 7px 6px}
+#fg-dialog .fg-topic{width:100%;background:none;border-color:transparent;justify-content:flex-start;gap:10px;font-weight:400;font-size:13px;padding:5px 7px}
+#fg-dialog .fg-topic:hover{background:#343331;color:var(--accent)}
+.fg-topic span{font:11px ui-monospace,monospace;color:#b3b1ae}
+.fg-topic i{margin-left:auto;color:var(--accent);display:flex}
+.fg-home-foot{border-top:1px solid var(--line);padding:11px 18px;justify-content:space-between;flex-wrap:wrap}
+#fg-dialog .fg-home-foot small{font-size:11px;line-height:1.6}
+
+/* In tour mode a native modal keeps background controls inert. A shadow
+   around the measured DOM target supplies an actual transparent cutout. */
+#fg-dialog[data-view=tour]{
+  position:fixed;inset:0;margin:0;padding:0;overflow:hidden;width:100%;max-width:none;
+  height:100%;max-height:none;border:0;background:transparent;box-shadow:none;border-radius:0;
+}
+#fg-dialog[data-view=tour]::backdrop{backdrop-filter:none;background:transparent}
+.fg-ring{
+  position:absolute;pointer-events:none;border:2px solid var(--accent);border-radius:9px;
+  box-shadow:0 0 0 3px #deab5931,0 0 0 9999px #0d0d0cb9;
+}
+#fg-dialog[data-view=tour]:has(.fg-ring[hidden]){background:#0d0d0cb9}
+.fg-step{
+  position:absolute;top:12px;left:12px;width:min(355px,calc(100% - 24px));max-height:calc(100% - 24px);
+  overflow:auto;overscroll-behavior:contain;background:#272624;border:1px solid #52504c;
+  border-radius:13px;box-shadow:0 20px 60px #0008;padding:14px 17px 10px;
+}
+#fg-dialog .fg-top select{padding:5px 6px;font-size:12px;max-width:155px;background:#1e1d1b}
+.fg-top small{flex:none;font-variant-numeric:tabular-nums}
+.fg-progress{display:flex;gap:3px;margin:13px 0 16px}
+.fg-progress i{height:3px;flex:1;border-radius:3px;background:#44423f}
+.fg-progress i.read{background:#8a6a35}
+.fg-progress i.here{background:var(--accent)}
+#fg-dialog .fg-explain p{margin:7px 0 11px;color:#d4d4d1;line-height:1.83}
+.fg-tip{font-size:12px;background:#232220;color:#e2cdac;border-radius:7px;padding:9px 11px;line-height:1.7}
+.fg-controls{margin-top:15px}
+#fg-dialog .fg-controls button:first-child{margin-right:auto}
+#fg-dialog .fg-meta{margin-top:9px;justify-content:space-between}
+#fg-dialog .fg-meta :is(small,button){font-size:11px;color:#b5b4b0}
+#fg-dialog .fg-meta button{min-height:23px;padding:3px 1px}
+/* Temporarily suppress only a floating drawer in front of the target.
+   Disabling pointer interaction does not resize the workbench or save views. */
+@media(max-width:1020px){
+  body:has(#fg-dialog[data-view=tour]:is([data-rail=center],[data-rail=right])) #left{visibility:hidden}
+  #fg-invite{left:50%}
+}
+@media(max-width:800px){
+  body:has(#fg-dialog[data-view=tour]:is([data-rail=center],[data-rail=left])) #right{visibility:hidden}
+}
+.fg-done,.fg-practice{padding:21px}
+#fg-dialog .fg-done p,#fg-dialog .fg-practice p{margin:8px 0 16px;color:#c3c2bf}
+.fg-done .fg-line,.fg-practice .fg-line{flex-wrap:wrap}
+.fg-boards{display:grid;grid-template-columns:minmax(0,1.2fr) 24px minmax(0,1fr);gap:12px;align-items:center;color:#d0cfcc}
+.fg-boards>svg{color:var(--accent)}
+.fg-boards>div{display:grid;gap:8px;min-width:0}
+#fg-dialog .fg-boards button{justify-content:flex-start;text-align:left;min-height:65px;padding:10px 13px}
+#fg-dialog button.fg-branch{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+#fg-dialog button.fg-branch[aria-pressed=true]{border-color:#d8ab62;background:#43351e}
+#fg-dialog button.fg-branch small{font-size:12px;color:#bbbab6}
+#fg-dialog button.fg-ending svg{color:#ffa2af}
+.fg-sim{padding:14px;border-radius:10px;background:#1a1a18;margin:14px 0 9px}
+.fg-sim .fg-line{justify-content:space-between;margin-bottom:9px}
+.fg-sim button{flex:1}
+#fg-dialog .fg-sim p{font-size:13px;color:#eadecc;margin-bottom:0}
+@media(max-width:715px){
+  .fg-topics,.fg-boards{gap:6px}
+  #fg-dialog .fg-entries{grid-template-columns:1fr;padding:12px 16px;gap:6px}
+  #fg-dialog button.fg-entry{padding:9px 11px}
+  #fg-dialog button.fg-entry small{display:inline;margin-left:10px}
+  #fg-dialog .fg-hero{padding:20px}
+  #fg-dialog .fg-hero h3{font-size:20px}
+  .fg-hero:after{background:#191817c4}
+}
+@media(max-width:550px){
+  .fg-topics{grid-template-columns:1fr;gap:11px;padding:7px 14px 13px}
+  .fg-topics section+section{padding-left:0;border:0}
+  .fg-topics section{display:grid;grid-template-columns:1fr 1fr}
+  .fg-topics h4{grid-column:1/-1}
+  .fg-catalog{padding:13px 17px 2px}
+  .fg-home-foot,.fg-head{padding:10px 13px}
+  #fg-dialog button.fg-entry small{display:block;margin:0}
+  .fg-step{padding:11px 12px}
+  #fg-dialog .fg-controls{gap:5px;flex-wrap:wrap}
+  #fg-dialog .fg-controls button{font-size:12px;padding-inline:7px}
+  #fg-dialog .fg-meta small{font-size:10px}
+  .fg-done,.fg-practice{padding:16px}
+  .fg-boards{grid-template-columns:minmax(0,1.2fr) 16px minmax(0,1fr)}
+  #fg-dialog .fg-boards button{font-size:12px;min-height:72px;padding:7px}
+  .fg-boards>svg{width:16px}
+  #fg-dialog .fg-sim button{font-size:12px;padding-inline:5px}
+}
+
+#fg-dialog .fg-entries .fg-entry:last-child{grid-column:1/-1}

@@ -1,0 +1,6 @@
+.studio-lesson{line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+.studio-lesson h3{font-size:19px;margin:0 0 10px}
+.studio-lesson ol{padding-left:1.5em}
+.studio-lesson li{padding:4px 0 8px}
+.studio-lesson li::marker{color:var(--accent);font-weight:600}
+.studio-lesson footer{border-top:1px solid #8884;margin-top:18px;padding-top:14px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}

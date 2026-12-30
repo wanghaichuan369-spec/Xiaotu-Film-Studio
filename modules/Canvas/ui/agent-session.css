@@ -1,0 +1,55 @@
+.ag-shell{width:min(990px,94vw);height:min(730px,88vh);max-height:90vh;max-width:96vw;padding:0;overflow:hidden;border:1px solid var(--line,#495246);border-radius:15px;background:var(--panel,#202620);color:var(--ink,#e8eee5);box-shadow:0 20px 80px #0006;font-family:inherit}
+.ag-shell::backdrop{background:#0a100bbd}
+.ag-shell[open]{display:flex;flex-direction:column}
+.ag-shell [hidden]{display:none!important}
+.ag-bar{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--line,#424b3f);flex:none}
+.ag-bar h2,.ag-bar small{margin:0}
+.ag-bar h2{font-size:20px;letter-spacing:.02em}
+.ag-shell small,.ag-empty p,.ag-edit-list b+div label{font-size:12px;color:var(--mute,#abb4a8)}
+.ag-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(274px,1fr);flex:1;min-height:0}
+.ag-body main,.ag-body aside{min-width:0;min-height:0}
+.ag-body main{display:flex;flex-direction:column}
+.ag-body aside{overflow:auto;padding:16px;background:var(--side,#242b24);border-left:1px solid var(--line,#424b3f)}
+.ag-sessions,.ag-actions,.ag-tabs,.ag-editor-foot{display:flex;align-items:center;gap:7px}
+.ag-sessions{padding:12px 15px;border-bottom:1px solid var(--line,#424b3f)}
+.ag-sessions select{flex:1;min-width:0}
+.ag-shell button,.ag-shell select,.ag-shell input,.ag-shell textarea{font:inherit;font-size:13px;color:inherit}
+.ag-shell input:not([type=checkbox]),.ag-shell textarea,.ag-shell select{background:var(--bg,#191f1a);border:1px solid var(--line,#495245);border-radius:6px;padding:7px 8px}
+.ag-shell button{cursor:pointer;min-height:31px;padding:5px 10px;border-radius:6px;border:1px solid var(--line,#465044);background:var(--panel,#29312a)}
+.ag-shell button:hover{filter:brightness(1.12)}
+.ag-shell .ag-primary,.ag-tabs button[aria-pressed=true]{background:var(--accent,#cadfa6);color:#1b2416;border-color:transparent}
+.ag-log{flex:1;overflow:auto;min-height:0;padding:14px}
+.ag-empty{margin:30% auto 0;max-width:240px;text-align:center}
+.ag-log article+article{margin-top:19px}
+.ag-user,.ag-answer{overflow-wrap:anywhere;border-radius:8px;padding:11px 13px}
+.ag-user{background:var(--side,#2d352c);border:1px solid var(--line,#434e40);margin-left:25px}
+.ag-answer{margin:7px 17px 0 0;border-left:2px solid var(--accent,#c6dba5)}
+.ag-answer header,.ag-user header{font-weight:650;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.ag-answer header span{font-weight:400;color:var(--mute,#aab5a5)}
+.ag-log p{white-space:pre-wrap;line-height:1.55;font-size:13px;margin:5px 0}
+.ag-log p.ag-reply{max-height:290px;overflow:auto}
+.ag-log ol{font-size:13px;margin:7px 0;padding-left:19px}
+.ag-log small{display:block;line-height:1.5}
+.ag-actions{flex-wrap:wrap;margin-top:7px}
+.ag-actions:empty{display:none}
+.ag-tabs{gap:4px;margin-bottom:15px}
+.ag-tabs button{flex:1}
+.ag-body aside>label,.ag-local-options>label,.ag-cloud-options>label,.ag-models>label,.ag-edit-list label{display:flex;flex-direction:column;gap:5px;font-size:12px;margin:9px 0}
+.ag-body aside label.ag-inline{display:flex;flex-direction:row;align-items:center}
+.ag-shell input[type=checkbox]{accent-color:#99b978}
+.ag-refs,.ag-account{padding:7px 0;font-size:12px}
+.ag-refs summary,.ag-account summary{cursor:pointer}
+.ag-ref-list{max-height:130px;overflow:auto;padding:4px}
+.ag-ref-list label{display:flex;align-items:center;gap:6px;margin:5px 0}
+.ag-ref-list span{flex:1;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.ag-input{height:100px;min-height:70px;resize:vertical;line-height:1.45}
+.ag-send{width:100%}
+.ag-notice{font-size:12px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.ag-working .ag-send{opacity:.65}
+.ag-editor{width:min(670px,92vw);height:min(720px,85vh)}
+.ag-edit-list{overflow:auto;flex:1;min-height:0;padding:0 20px}
+.ag-edit-list section{border-bottom:1px solid var(--line,#424b3f);padding:15px 0}
+.ag-edit-list section>div{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px}
+.ag-edit-list textarea{min-height:56px}
+.ag-editor-foot{padding:12px 16px;border-top:1px solid var(--line,#424b3f);justify-content:space-between}
+@media(max-width:690px){.ag-shell{height:92vh}.ag-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1fr) minmax(0,1fr)}.ag-body aside{border-left:0;border-top:1px solid var(--line,#424b3f)}.ag-body aside,.ag-log{padding:9px}.ag-bar{padding:9px 12px}.ag-empty{margin:7% auto}.ag-input{height:60px;min-height:40px}}

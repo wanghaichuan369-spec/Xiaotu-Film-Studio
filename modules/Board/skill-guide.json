@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "stats": {
+    "total": 5,
+    "single": 4,
+    "combo": 1,
+    "sources": 0,
+    "metadataOnly": 5
+  },
+  "categories": [
+    "空间",
+    "节奏",
+    "组合练习"
+  ],
+  "items": [
+    {
+      "id": "guide-landmark",
+      "kind": "single",
+      "title": "先画一个路标",
+      "category": "空间",
+      "purpose": "用一件固定物交代两个人的相对位置，方便观众跟上下一次切镜。",
+      "usage": [
+        "选一件不移动的物体，例如长椅。",
+        "在全景里画出人物各自站在长椅的哪一侧。",
+        "换个机位再画一格，检查观众能否认出同一个地点。"
+      ],
+      "members": [],
+      "memberIds": [],
+      "aliases": [
+        "建立镜头",
+        "空间关系"
+      ],
+      "sources": [],
+      "status": "原创示例"
+    },
+    {
+      "id": "guide-eyeline",
+      "kind": "single",
+      "title": "给视线留出方向",
+      "category": "空间",
+      "purpose": "让观众从人物的朝向推测他正在看谁。",
+      "usage": [
+        "在人物眼睛旁画一支指向对方的箭头。",
+        "把画框向箭头方向移一点。",
+        "暂时遮住下一格，请同伴猜另一个人会出现在哪边。"
+      ],
+      "members": [],
+      "memberIds": [],
+      "aliases": [
+        "视线匹配",
+        "构图"
+      ],
+      "sources": [],
+      "status": "原创示例"
+    },
+    {
+      "id": "guide-beat",
+      "kind": "single",
+      "title": "把动作拆成三格",
+      "category": "节奏",
+      "purpose": "为一次简单动作找到可以自然切换景别的瞬间。",
+      "usage": [
+        "分别画出手伸向杯子、碰到杯沿和端起杯子。",
+        "给第二格换一个更近的机位。",
+        "对照前后两格的手势和杯口高度，调整到动作能接上。"
+      ],
+      "members": [],
+      "memberIds": [],
+      "aliases": [
+        "动作衔接",
+        "切点"
+      ],
+      "sources": [],
+      "status": "原创示例"
+    },
+    {
+      "id": "guide-reaction",
+      "kind": "single",
+      "title": "留一拍给听者",
+      "category": "节奏",
+      "purpose": "比较不同的切镜时机，观察同一句话能引起怎样的反应。",
+      "usage": [
+        "写下一句简短的邀请。",
+        "画出听者开口前的小动作，例如把手从桌面收回。",
+        "分别在动作前和动作后切镜，比较哪一版更像在犹豫。"
+      ],
+      "members": [],
+      "memberIds": [],
+      "aliases": [
+        "反应镜头",
+        "停顿"
+      ],
+      "sources": [],
+      "status": "原创示例"
+    },
+    {
+      "id": "guide-pair",
+      "kind": "combo",
+      "title": "一次无声的拒绝",
+      "category": "组合练习",
+      "purpose": "把站位、眼神和手部动作连成一段不用对白也能看懂的小场面。",
+      "usage": [
+        "画出两人在桌子两边的位置。",
+        "一人把杯子推向对面，另一人先看杯子，再把手收回。",
+        "把几格按顺序排好，遮住文字，检查拒绝的意思是否清楚。"
+      ],
+      "members": [
+        "先画一个路标",
+        "给视线留出方向",
+        "把动作拆成三格",
+        "留一拍给听者"
+      ],
+      "memberIds": [
+        "guide-landmark",
+        "guide-eyeline",
+        "guide-beat",
+        "guide-reaction"
+      ],
+      "aliases": [
+        "双人调度"
+      ],
+      "sources": [],
+      "status": "原创示例"
+    }
+  ]
+}

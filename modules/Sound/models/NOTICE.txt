@@ -1,0 +1,8 @@
+HTDemucs 6s — offline music source separation
+Demucs · Meta Platforms, Inc. and affiliates. MIT. See Demucs-LICENSE.txt
+https://github.com/facebookresearch/demucs
+ONNX export · StemSplit. MIT. See StemSplit-LICENSE.txt
+https://github.com/StemSplit/demucs-onnx/tree/5d78fe5cf5bd0ed0bd97bb0ee790ef36c9fecf85
+Weights from https://huggingface.co/StemSplitio/htdemucs-6s-onnx/tree/49df9b6989cf2150840ea65b0bef77a2e471b678
+htdemucs_6s_fp16weights.onnx SHA-256 7ce55792e2231c93fbf92de95f5fd5b3a5e6c89f7db690dfd693e8f1dce56869
+Hybrid Transformers for Music Source Separation — Rouard, Massa and Défossez, ICASSP 2023

@@ -1,0 +1,21 @@
+#navigation .navlink[href="#/online"] .ico{color:#aad2fa}
+.online-tools,.online-tools label,.study-subtitle-tools,#onlineFilter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.online-tools{justify-content:space-between;margin:15px 0 6px}
+.online-tools input,.study-caption-mode{border:1px solid #bac9dc40;background:#0e1524;color:#eff5ff;font:inherit;border-radius:10px;line-height:1.3;padding:9px 14px;min-width:130px}
+.online-tools input{width:min(315px,46%);max-width:100%}
+#main .online-help{font-size:12px;color:#aebdd2;margin:10px 0 18px}
+#onlineFilter button,.study-subtitle-tools button{padding:8px 14px;background:#8dbaff0f;color:#bfcde2;border:1px solid #c2daf729;font-size:13px;border-radius:22px}
+#onlineFilter button[aria-pressed=true]{background:#e5eefc;color:#121b29}
+#onlineSites h2{display:flex;font-size:17px;font-weight:600;color:#e5edfc;gap:11px;align-items:center;margin:25px 0 12px}
+#onlineSites h2 small{font:11px Menlo,monospace;color:#8598b6}
+.study-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}
+#onlineSites button.study-site{display:flex;flex-direction:column;align-items:stretch;text-align:left;white-space:normal;padding:17px 18px;gap:10px;border:1px solid #adc7eb26;background:linear-gradient(122deg,#19263ed9,#101a2acc);box-shadow:0 8px 28px #03081622;border-radius:15px;font-weight:400;color:#b5c5da;line-height:1.6;font-size:13px;min-width:0}
+#onlineSites button.study-site:hover{border-color:#b0d3ff99;background:#213550}
+.study-site .study-site-header{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;font-size:15px;color:#f2f6ff}
+.study-site small{margin-top:auto;color:#94b5da;font:11px Menlo,monospace;overflow-wrap:anywhere}
+.study-site-header i{color:#b8cfed}
+.study-local-caption{text-align:center;font-size:clamp(15px,1.55vw,24px);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:12px;color:white;background:#0a0d14;min-height:45px}
+.study-subtitle-tools{padding:10px 13px;background:#141a24;gap:10px}
+.study-subtitle-tools .study-caption-mode{font-size:13px}
+#main .study-subtitle-tools button{margin:0}
+#main .mediaPanel:has(.study-subtitle-tools){overflow:auto}
