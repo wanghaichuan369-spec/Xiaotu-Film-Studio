@@ -71,7 +71,7 @@ def verify(app,src):
     res=app/'Contents/Resources'
     meta=plistlib.loads((app/'Contents/Info.plist').read_bytes())
     assert meta['CFBundleIdentifier']==BUNDLE and meta['CFBundleShortVersionString']=='2.7'
-    assert meta['CFBundleVersion']=='28'
+    assert meta['CFBundleVersion']=='29'
     assert meta.get('CFBundleIconFile')=='Studio.icns'
     assert sha256(res/'Studio.icns')==sha256(SWIFT/'Studio.icns')
     assert (res/'Studio.icns').read_bytes()[:4]==b'icns'
@@ -81,7 +81,11 @@ def verify(app,src):
         if not os.access(f,os.X_OK):raise ValueError('Missing executable permission: '+str(f))
     for name,expected,_ in model_files(src):
         if sha256(res/name)!=expected:raise ValueError('Incomplete model: '+name)
-    for name in ['common/locale.js','common/locale-en.json','common/ambient.js','common/canvas_mcp.py','Interactive/ui/ExportRecovery.js',
+    mark=(res/'Library/ui/studio-mark.png').read_bytes()
+    assert mark.startswith(bytes.fromhex('89504e470d0a1a0a')) and mark[16:24]==bytes.fromhex('0000008000000080')
+    assert 'src="/studio-mark.png"' in (res/'Library/ui/index.html').read_text(encoding='utf-8')
+    assert '/studio-mark.png' in (res/'Library/server.py').read_text(encoding='utf-8')
+    for name in ['Library/ui/studio-mark.png','common/locale.js','common/locale-en.json','common/ambient.js','common/canvas_mcp.py','Interactive/ui/ExportRecovery.js',
                  'Interactive/ui/index.html','Atelier/ui/index.html','Atelier/LICENSE','Study/ui/sites.json','Study/ui/caption-overlay.js',
                  'Sound/models/NOTICE.txt','Canvas/models/NOTICE.txt','Study/subtitle_models/NOTICE.txt','Study/subtitle_models/LICENSE-Apache-2.0.txt']:
         if not (res/name).is_file() or sha256(res/name)!=sha256((src if name.startswith('common/') else src/'modules')/name):

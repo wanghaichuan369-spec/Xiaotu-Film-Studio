@@ -10,7 +10,6 @@ body[data-skinned] #signalField{opacity:var(--pref-strength);filter:hue-rotate(v
 body[data-skinned] .stageKicker i{background:var(--pref-light);box-shadow:0 0 12px var(--pref-accent)}
 body[data-skinned] .top #allow,body[data-skinned] .pref-save{background:var(--pref-light,#eaf3ff);color:#080c12}
 body[data-skinned] .top #allow:hover,body[data-skinned] .pref-save:hover{background:#fff}
-body[data-skinned] .top .brand i{background:var(--pref-light,#fff)}
 body[data-skinned] .top nav [aria-pressed=true],body[data-skinned] #stageFind{background:linear-gradient(var(--pref-haze),var(--pref-haze)),#0f1725}
 body[data-skinned] #stageFind:focus-within,body[data-skinned] .routes button:hover{border-color:var(--pref-accent)}
 body[data-skinned] :is(.stageKicker,.reelLegend button,.routes h2){color:var(--pref-light,#dfebfc)}

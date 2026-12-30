@@ -12,7 +12,7 @@ Local-first filmmaking tools for macOS and Windows. Organize footage, build stor
 
 ## 从哪里开始
 
-本仓库是 2.7 版（构建 28）的公开源码。八个工作区共用一个桌面应用，从首页右上角的「设置」可以切换简体中文和 English。
+本仓库是 2.7 版（构建 29）的公开源码。八个工作区共用一个桌面应用，从首页右上角的「设置」可以切换简体中文和 English。
 
 | 工作区 | 从这里开始 | 代码 |
 | --- | --- | --- |
@@ -26,6 +26,8 @@ Local-first filmmaking tools for macOS and Windows. Organize footage, build stor
 | 互动影游 | 创建分支、热区、字幕和选项，导出独立 HTML 播放包 | [Interactive](interactive/README.md) |
 
 公开版保留编辑、导入、预览和导出功能。个人素材库、私人项目、原教程音视频和个人整理的技能目录没有随仓库发布。首次打开后，可在“本地素材”添加自己的作品。公开版的示例和课程目录与个人安装版有差异。
+
+首页左上角和应用图标共用「月白」标志，切换皮肤后保留原图的黑白笔触。
 
 ## 首页设置
 

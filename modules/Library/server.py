@@ -16,6 +16,7 @@ from studio_index import Scanner, lookup, open_media, register, register_files, 
 
 UI=Path(__file__).with_name('ui')
 FILES={'/':'index.html','/library.js':'library.js','/library.css':'library.css','/icons.svg':'icons.svg'}
+FILES['/studio-mark.png']='studio-mark.png'
 FILES.update({'/stage.js':'stage.js', '/stage.css':'stage.css'})
 import studio_index
 import showcase
@@ -185,8 +186,8 @@ class Handler(BaseHTTPRequestHandler):
         if loc.path in FILES:
             file=UI/FILES[loc.path]
             content=file.read_bytes()
-            media={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.jpg':'image/jpeg'}
-            self.headers_for(200,media[file.suffix]+'; charset=utf-8',len(content))
+            media={'.png':'image/png','.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.jpg':'image/jpeg'}
+            self.headers_for(200,media[file.suffix]+('' if file.suffix=='.png' else '; charset=utf-8'),len(content))
             if self.command!='HEAD':self.wfile.write(content)
             return
         if loc.path=='/api/state':return self.json({'folders':app.scanner.state()})

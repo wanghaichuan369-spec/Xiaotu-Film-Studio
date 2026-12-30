@@ -8,8 +8,7 @@ body[data-view=stage] .desk{height:100dvh;min-height:410px;max-width:none;paddin
 body[data-view=stage] .top{position:absolute;top:0;left:0;right:0;z-index:4;padding:clamp(17px,3vh,32px) 3.1vw 16px;margin:0;gap:14px}
 .top{padding-left:0}
 .top .brand{font-size:18px;letter-spacing:.1em;gap:11px;min-width:100px}
-.top .brand i{background:#f4f7ff;box-shadow:none;width:25px;height:25px;clip-path:polygon(50% 0,58% 31%,67% 38%,100% 50%,67% 60%,58% 70%,50% 100%,42% 70%,33% 60%,0 50%,33% 40%,42% 31%);border:none;border-radius:0}
-.top .brand i:after{display:none}
+.top .brand .studioMark{width:38px;height:38px;display:block;flex:none;margin-inline:-3px -4px;object-fit:contain;filter:drop-shadow(0 0 1px #e5efffb0)}
 .top nav{gap:4px;border-radius:30px;border:1px solid #b6d1ff1f;background:#0e1520c7;padding:4px}
 .top nav button,.top .right button{font-size:13px;padding:8px clamp(9px,1.12vw,19px);font-weight:500;transition:background-color .18s,color .18s}
 .top nav button,.top #files{background:none;color:#afb9cc;border:1px solid transparent}
@@ -99,5 +98,5 @@ body[data-view=stage] .top{position:absolute;top:0;left:0;right:0;z-index:4;padd
 @keyframes preview-enter{from{opacity:.25;transform:scale(.965)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.media-hover-viewer{animation:none}}
 
-.brand{white-space:nowrap}@media(max-width:1100px){.top .brand{font-size:14px;letter-spacing:.02em}.top .brand i{width:18px;height:18px}.top nav button svg{display:none}}
-html[lang=en] .top .brand{letter-spacing:0}html[lang=en] .top .brand i{flex-shrink:0}@media(max-width:1120px){html[lang=en] .top nav button{padding-inline:7px}html[lang=en] .top .right button{padding-inline:7px}html[lang=en] .top .right svg{display:none}}
+.brand{white-space:nowrap}@media(max-width:1100px){.top .brand{font-size:14px;letter-spacing:.02em}.top .brand .studioMark{width:30px;height:30px}.top nav button svg{display:none}}
+html[lang=en] .top .brand{letter-spacing:0}@media(max-width:1120px){html[lang=en] .top nav button{padding-inline:7px}html[lang=en] .top .right button{padding-inline:7px}html[lang=en] .top .right svg{display:none}}

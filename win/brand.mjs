@@ -14,9 +14,9 @@ for(const info of RE.Resource.VersionInfo.fromEntries(res.entries)){
   for(const lang of info.getAllLanguagesForStringValues()){
     info.setStringValues(lang,{FileDescription:'洗小土影视工作台',ProductName:'洗小土影视工作台',
       InternalName:'XiXiaoTuStudio',OriginalFilename:'洗小土影视工作台.exe',CompanyName:'洗小土影视工作台',
-      FileVersion:'2.7.0.28',ProductVersion:'2.7.0.28'});
+      FileVersion:'2.7.0.29',ProductVersion:'2.7.0.29'});
   }
-  info.setFileVersion(2,7,0,28);info.setProductVersion(2,7,0,28);
+  info.setFileVersion(2,7,0,29);info.setProductVersion(2,7,0,29);
   info.outputToResourceEntries(res.entries);
 }
 res.outputResource(exe);

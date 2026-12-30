@@ -1,6 +1,6 @@
 # 洗小土影视工作台 Windows x64 构建说明
 
-本目录作为 `win/` 放在源码根目录中，与 `modules/` 和 `common/` 同级。安装器面向 64 位 Windows 10 或 11。应用版本为 2.7，构建号为 28。构建机可以是 macOS 或 Linux。
+本目录作为 `win/` 放在源码根目录中，与 `modules/` 和 `common/` 同级。安装器面向 64 位 Windows 10 或 11。应用版本为 2.7，构建号为 29。构建机可以是 macOS 或 Linux。
 
 ## 构建环境
 

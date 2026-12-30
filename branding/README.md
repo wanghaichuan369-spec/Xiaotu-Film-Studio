@@ -9,6 +9,7 @@ tmpdir=$(mktemp -d)
 cp branding/Moon.png "$tmpdir/Moon.png"
 swift branding/icon.swift "$tmpdir"
 iconutil -c icns "$tmpdir/Studio.iconset" -o mac/host/Studio.icns
+cp "$tmpdir/size-128.png" modules/Library/ui/studio-mark.png
 for n in 16 24 32 48 64 96 128 256
 do
   cp "$tmpdir/size-$n.png" "win/icons/icon_${n}x${n}.png"
