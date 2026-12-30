@@ -2,6 +2,10 @@
 
 这组脚本生成 Apple 芯片版应用和可拖入“应用程序”的 DMG。应用最低系统为 macOS 13.0，分轨、视频转白模和字幕翻译依赖的 ONNX Runtime 需要 macOS 13.3 或更新版本。原生前景分离优先在 macOS 14 或以上使用 Vision。
 
+## 2.7 构建 30 的技能扫描
+
+在“本地素材”首页点击底部“技能”，或在“素材库”将类型切换为“技能”，再点“一键扫描”。也可以按 ⌘3 打开“分镜”，进入“技能库”点击“一键扫描”。分享版只在“本地素材”中已授权且未暂停的文件夹内查找技能。未授权时，请先点击“授权文件夹”。单独添加文件不会授权所在目录。普通素材仍可使用“重新检索”。
+
 ## 准备源码
 
 请在 Apple 芯片 Mac 上使用原生 arm64 终端，安装 Apple 的 Xcode 命令行工具及 Python 3.11 以上版本。可以通过 [Apple Developer](https://developer.apple.com/download/all/) 获取开发工具，通过 [Python 官网](https://www.python.org/downloads/macos/) 获取 Python。构建过程使用系统的 curl、tar、clang++、swiftc、codesign 与 hdiutil。建议为首次构建留出 6 GB 空间，构建目录优先选择不含空格的路径。

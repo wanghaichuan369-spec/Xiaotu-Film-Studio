@@ -68,7 +68,7 @@ function go(room){
  if(bridge?.openModule)bridge.openModule.postMessage(room);
  else report('请从顶部选择工作区。');
 }
-async function grant(mode){
+async function grant(mode,keepView=false){
  if($('sheet').open)closeSheet();
  const method=mode==='files'?'authorizeFiles':'authorizeFolder';
  if(!bridge?.[method])throw Error('请在工作台应用中选择素材。');
@@ -80,7 +80,7 @@ async function grant(mode){
  if(mode==='files'){
   await view('list',{id:result.id});
   report('已登记 '+result.count+' 项'+(result.skipped?'，跳过 '+result.skipped+' 项重复或不支持的文件':''));
- }else await view('home');
+ }else if(!keepView)await view('home');
 }
 function addDialog(){
  sheet('添加素材',[make('p','添加文件只登记你点选的文件。授权文件夹会自动检索该目录及子目录，完整路径将在确认前显示。')],
@@ -115,6 +115,7 @@ function resetAfterClear(){
  folder=day=tag='';offset=0;
  for(const name of ['query','stageQuery','kind'])$(name).value='';
  $('sort').value='recent';$('rows').scrollTop=0;$('reload').disabled=true;
+ skillScan.reset();
  $('status').textContent='等待添加本地素材';$('stageStatus').textContent='本地素材';
  for(const child of $('mediaTypes').children)child.lastElementChild.textContent='0';
  window.studioStage.update([]);window.workReel.reload();
@@ -312,6 +313,94 @@ function home(){
  }
  if(!files.length)recent.append(make('p','选择文件后，可在此快速预览。','empty'),button('添加文件',()=>grant('files'),'','plus'));
 }
+// This action owns only the skills job. The rail's ordinary refresh remains separate.
+const skillScan=(()=>{
+ const route='/api/skills/scan';
+ const bar=make('div','','skillScanBar'),status=make('span');
+ const run=button('',()=>request(true),'light','focus-2'),caption=make('span');
+ const authorize=button('',()=>folders.some(r=>r.scope==='folder')?manage():grant('folder',true),'','folder-open');
+ const sourceLabel=make('span');
+ run.id='skillScan';run.append(caption);
+ status.id='skillScanStatus';status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
+ run.setAttribute('aria-describedby',status.id);
+ authorize.id='skillScanSource';authorize.append(sourceLabel);
+ bar.hidden=true;bar.dataset.noI18n='';bar.append(run,status,authorize);
+ $('listing').querySelector('.filters').after(bar);
+ let current={state:'idle'},timer=0,revision=0;
+ let english=window.__studioLang==='en';
+ const text=(zh,en)=>english?en:zh;
+ const count=key=>Math.max(0,Number(current[key])||0).toLocaleString(english?'en-US':'zh-CN');
+ function render(){
+  const roots=folders.filter(r=>r.scope==='folder'),running=current.state==='running';
+  const empty=current.state==='empty',failed=current.state==='error';
+  const help=text('只扫描已授权文件夹中的技能文件','Scan only skills in authorized folders');
+  run.disabled=running;
+  run.title=help;
+  caption.textContent=running?text('扫描中…','Scanning…'):text('一键扫描','Scan skills');
+  bar.dataset.state=current.state;
+  authorize.hidden=running||(!empty&&!current.offline);
+  sourceLabel.textContent=roots.length?text('管理授权','Manage access'):text('授权文件夹','Allow folder');
+  let message=help;
+  if(running||current.state==='done'){
+   const parts=[text('已检查 '+count('visited')+' 项',count('visited')+' checked'),
+                text('找到 '+count('found')+' 项技能',count('found')+' skills found')];
+   if(!running||current.added)parts.push(text('新增 '+count('added')+' 项',count('added')+' added'));
+   if(current.skipped)parts.push(text('跳过 '+count('skipped')+' 项',count('skipped')+' skipped'));
+   if(current.offline)parts.push(text('离线目录 '+count('offline'),count('offline')+' offline'));
+   message=(running?'':text('扫描完成 · ','Done · '))+parts.join(' · ');
+  }else if(empty){
+   message=roots.length?text('没有可扫描的文件夹。请检查授权、暂停状态或磁盘连接。','No folders available. Check access, paused folders or offline drives.'):
+    text('请先授权存放技能的文件夹。','Allow access to a folder containing skills first.');
+  }else if(failed){
+   const detail=String(current.errorText||'').trim();
+   message=detail&&(!english||!/[一-鿿]/.test(detail))?detail:text('扫描失败，请重试。','Scan failed. Please try again.');
+  }
+  status.textContent=message;
+ }
+ async function request(start){
+  if(start&&current.state==='running')return;
+  clearTimeout(timer);
+  const ticket=++revision;
+  const wasRunning=current.state==='running';
+  if(start){current={state:'running'};render()}
+  try{
+   const next=await api(route,start?{}:undefined);
+   if(ticket!==revision)return;
+   if(!['idle','running','done','empty','error'].includes(next?.state))throw Error();
+   current=next;
+  }catch{
+   if(ticket!==revision)return;
+   current={state:'error'};
+  }
+  render();
+  if(current.state==='running'){
+   timer=setTimeout(()=>request(false),document.hidden?2400:700);
+  }else if((start||wasRunning)&&current.state==='done'){
+   // Rerun the current query, including search, source, tag, sorting and paging.
+   await updateState(true).catch(report);
+  }
+ }
+ function sync(){
+  const shown=['list','favorites','tags'].includes(tab)&&$('kind').value==='skill';
+  const entering=shown&&bar.hidden;
+  bar.hidden=!shown;
+  if(!shown)return;
+  render();
+  if(entering&&current.state!=='running')request(false);
+ }
+ function reset(){
+  ++revision;clearTimeout(timer);current={state:'idle'};sync();
+ }
+ function sourcesChanged(){
+  if(current.state==='empty'&&folders.some(r=>r.scope==='folder'&&!r.paused&&r.online))current={state:'idle'};
+  if(!bar.hidden)render();
+ }
+ window.addEventListener('studio-language',e=>{
+  english=(e.detail||window.__studioLang)==='en';
+  if(!bar.hidden)render();
+ });
+ return {sync,reset,sourcesChanged};
+})();
 function batchControls(){
  $('selection').hidden=!batch;
  $('batch').textContent=batch?'结束多选':'多选整理';
@@ -392,6 +481,7 @@ async function view(mode,params={}){
  $('kind').value=params.kind||'';$('sort').value='recent';
  if(!params.query)$('query').value='';
  $('overview').hidden=tab!=='home';$('listing').hidden=tab==='home';
+ skillScan.sync();
  for(const b of $('tabs').children)pressed(b,b.dataset.tab===tab);
  $('rows').scrollTop=0;
  await results(params.id);
@@ -404,6 +494,7 @@ async function updateState(force=false){
  const now=JSON.stringify(data.folders);
  if(!force&&snapshot===now)return;
  snapshot=now;folders=data.folders;
+ skillScan.sourcesChanged();
  if($('sheet').open&&$('clearAll')&&$('clearAll').disabled!==!folders.length)manage();
  const running=folders.find(r=>r.working);
  $('reload').disabled=!folders.some(r=>r.scope==='folder'&&!r.working&&!r.paused);
@@ -433,7 +524,7 @@ for(const [id,n] of [['monthPrev',-1],['monthNext',1],['resetMonth',0]])bind($(i
  return refreshView();
 });
 for(const id of ['kind','scope','sort'])$(id).onchange=()=>{
- folder=$('scope').value;offset=0;selection.clear();results().catch(report);
+ folder=$('scope').value;offset=0;selection.clear();skillScan.sync();results().catch(report);
 };
 bind($('reset'),()=>view('list'));
 bind($('prev'),()=>{offset=Math.max(0,offset-48);$('rows').scrollTop=0;return results();});

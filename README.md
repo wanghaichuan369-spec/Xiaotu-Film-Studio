@@ -12,7 +12,7 @@ Local-first filmmaking tools for macOS and Windows. Organize footage, build stor
 
 ## 从哪里开始
 
-本仓库是 2.7 版（构建 29）的公开源码。八个工作区共用一个桌面应用，从首页右上角的「设置」可以切换简体中文和 English。
+本仓库是 2.7 版（构建 30）的公开源码。八个工作区共用一个桌面应用，从首页右上角的「设置」可以切换简体中文和 English。
 
 | 工作区 | 从这里开始 | 代码 |
 | --- | --- | --- |
@@ -39,6 +39,13 @@ Local-first filmmaking tools for macOS and Windows. Organize footage, build stor
 | 语言 | 简体中文和 English 与桌面语言菜单同步，只更改界面，保留作品内容和字幕。 |
 
 点击「保存」后，外观和预览偏好保存在本机。背景光效应用于本地素材、音效、学习、分镜和拉片，保留两套画布和素材原色。Agent 使用本机标准输入输出（stdio）连接，配置中含本机路径，请勿直接分享或提交到 Git。
+
+## 一键扫描技能
+
+- 在「本地素材 → 授权文件夹」选择存放技能的目录。仅添加单个文件不会允许扫描它所在的文件夹。
+- 打开「分镜 → 技能库」，点击搜索框右侧的「一键扫描」。扫描结束会刷新目录，有新增时会切到「本次新增」。相同内容的副本合并显示，保留来源位置，原有的技能说明和组合不改动。
+- 打开「本地素材 → 技能」也能单独扫描。素材页按文件计数，分镜按技能入口展示。一个 ZIP 中有多个技能时两边的数量可能不同。扫描会跳过暂停的来源和未授权目录。
+- 支持 SKILL.md、包含技能声明的 Markdown、以技能命名的常见文本和 DOCX、文本或 ZIP 形式的 .skill 及 ZIP 内的多个技能。扫描只在本地读取并记录信息，不会安装或执行其中的内容。加密、损坏、嵌套或超出读取上限的压缩包可能被跳过。请等扫描完成后再切换工作区。
 
 ## 构建
 
@@ -78,13 +85,15 @@ node win/test_arrange.cjs
 node interactive/build.js
 node interactive/self-test.js
 python3 -I -B qa/27/check_agent_preferences.py
+python3 -I -B qa/30/test_skill_files.py
+python3 -I -B qa/30/test_skill_scan.py
 ```
 
 提交问题时请附操作系统、工作区、操作步骤和预期结果。复现工程请使用自己可公开的最小样例，移除密钥、个人路径和客户素材。
 
 ## English
 
-The public source includes eight workspaces, a local media index, Chinese and English UI options, and a permission-based MCP bridge. Start with Git, Python 3.11+, Node.js 22 and npm. Run `python3 -B tools/prepare.py --all` from the repository root, then follow the [macOS](mac/README.md) or [Windows](win/BUILD.md) build guide. Models and runtimes are downloaded separately. Use your own media for editing and tests. Home → Settings includes four palettes, custom colors, startup and hover preferences, UI language and custom stdio MCP client setup. Permission is granted separately in the active canvas.
+The public source includes eight workspaces, a local media index, Chinese and English UI options, and a permission-based MCP bridge. Start with Git, Python 3.11+, Node.js 22 and npm. Run `python3 -B tools/prepare.py --all` from the repository root, then follow the [macOS](mac/README.md) or [Windows](win/BUILD.md) build guide. Models and runtimes are downloaded separately. Use your own media for editing and tests. Home → Settings includes four palettes, custom colors, startup and hover preferences, UI language and custom stdio MCP client setup. Permission is granted separately in the active canvas. To refresh skills, allow a folder in Local Media, then choose Scan now in Storyboards → Skills or scan from the Skills filter in Local Media. The scanner reads metadata without installing or executing skills.
 
 ## 许可
 

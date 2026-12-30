@@ -48,3 +48,20 @@ dialog{width:min(600px,88vw);background:linear-gradient(145deg,#302f55,#171628);
 #properties .tagbar{max-height:74px;overflow-y:auto}
 #properties .tagbar button{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1000px){#selection button{font-size:11px;padding:5px 8px}.filters{gap:6px}}
+
+/* Local skills scan, kept outside the general refresh toolbar. */
+#listing .skillScanBar{
+ display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap;flex:none;
+ padding:9px 11px;margin:2px 0 4px;border-radius:14px;
+ background:var(--pref-haze,#9bc1ff10);border:1px solid #b3d4ff26;
+}
+#skillScan,#skillScanSource{font-size:13px;padding:7px 13px}
+#skillScan{background:var(--pref-light,#d9e9ff);color:#101a2b;border-color:transparent}
+#skillScan:disabled{opacity:.86;cursor:progress}
+#skillScanStatus{flex:1 1 146px;min-width:0;overflow-wrap:anywhere;font-size:12px;line-height:1.55;color:#d4e3f9;font-variant-numeric:tabular-nums}
+#skillScanSource{margin-left:auto}
+.skillScanBar[data-state=error] #skillScanStatus{color:#ffc4b4}
+@media(max-width:1000px),(max-height:660px){
+ #listing .skillScanBar{padding:6px 8px;gap:6px 9px}
+ #skillScan,#skillScanSource{font-size:12px;padding:6px 10px}
+}

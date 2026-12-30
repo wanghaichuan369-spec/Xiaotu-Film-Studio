@@ -2,7 +2,7 @@
   "name": "xixiaotu-film-studio",
   "productName": "洗小土影视工作台",
   "version": "2.7.0",
-  "buildNumber": 29,
+  "buildNumber": 30,
   "description": "本地素材、音效、学习、分镜、画布、拉片、Atelier 与互动影游",
   "main": "main.cjs",
   "private": true

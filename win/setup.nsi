@@ -14,11 +14,11 @@ SetOverwrite on
 SetDatablockOptimize on
 ShowInstDetails show
 ShowUninstDetails show
-VIProductVersion "2.7.0.29"
+VIProductVersion "2.7.0.30"
 VIAddVersionKey /LANG=2052 "ProductName" "洗小土影视工作台"
 VIAddVersionKey /LANG=2052 "ProductVersion" "2.7.0"
 VIAddVersionKey /LANG=2052 "FileDescription" "洗小土影视工作台安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "2.7.0.29"
+VIAddVersionKey /LANG=2052 "FileVersion" "2.7.0.30"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "洗小土影视工作台"
 !define MUI_ICON "studio.ico"
 !define MUI_UNICON "studio.ico"

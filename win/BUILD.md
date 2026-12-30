@@ -1,6 +1,6 @@
 # 洗小土影视工作台 Windows x64 构建说明
 
-本目录作为 `win/` 放在源码根目录中，与 `modules/` 和 `common/` 同级。安装器面向 64 位 Windows 10 或 11。应用版本为 2.7，构建号为 29。构建机可以是 macOS 或 Linux。
+本目录作为 `win/` 放在源码根目录中，与 `modules/` 和 `common/` 同级。安装器面向 64 位 Windows 10 或 11。应用版本为 2.7，构建号为 30。构建机可以是 macOS 或 Linux。
 
 ## 构建环境
 
@@ -35,6 +35,10 @@ python3 -B build.py --prepare --package
 - `ffmpeg-essentials.zip` 存放 9.1 essentials ZIP。
 
 `STUDIO_WIN_DEPS` 可覆盖 `dependencies/` 的位置。`STUDIO_OUTPUT` 可指定安装器输出目录。默认输出为源码根目录的 `outputs/洗小土影视工作台-Windows-x64-安装.exe`。安装器没有自动签名。正式对外发布前，请评估二进制分发许可、商标、模型条款、FFmpeg 对应源码义务以及 Windows 代码签名要求。
+
+## 技能扫描资源
+
+请保留项目根目录的 `common/skill_scan.py` 和 `common/skill_files.py`。本地素材和分镜技能库共用扫描逻辑。分享版只读取用户授权的目录，不随安装包分发个人索引、授权记录或个人技能包。
 
 ## 验收与升级
 

@@ -21,7 +21,7 @@ for(const file of process.argv.slice(2)) {
  const vi=RE.Resource.VersionInfo.fromEntries(r.entries)[0];
  const metadata=vi.getStringValues(vi.getAllLanguagesForStringValues()[0]);
  assert.equal(metadata.ProductName,'洗小土影视工作台');
- assert.equal(metadata.FileVersion,'2.7.0.29');
+ assert.equal(metadata.FileVersion,'2.7.0.30');
  const groups=RE.Resource.IconGroupEntry.fromEntries(r.entries);
  assert(groups.length>0);
  for(const group of groups){

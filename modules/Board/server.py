@@ -400,6 +400,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self.json(studio.ingest(p,name,kind))
             if self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.body(415)
             a=json.loads(self.rfile.read(length))
+            if path=='/api/skills/scan':
+                if self.headers.get('Origin')!='http://'+host:return self.body(403)
+                return self.json(studio_skills.scanner.start(a))
             if path=='/api/skills/reveal':return self.json(studio_skills.locate(a))
             if path=='/api/teaching-open':return self.json(film_teaching.open_source(studio.root,a['id']))
             if path=='/api/teaching-practice':
@@ -419,6 +422,7 @@ class Handler(BaseHTTPRequestHandler):
                 reveal(j['path']);return self.json({'ok':True})
             if path=='/api/ref-open':return self.json(studio.open_ref(a['id']))
             return self.body(404)
+        if path=='/api/skills/scan':return self.json(studio_skills.scanner.status())
         if path=='/api/skills':return self.json(studio_skills.catalog())
         if path=='/api/teaching':return self.json(film_teaching.curriculum(studio.root))
         if path=='/api/bootstrap':return self.json({'projects':studio.projects(),'templates':studio.templates,'history':studio.history})

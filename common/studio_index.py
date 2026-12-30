@@ -11,7 +11,6 @@ import threading
 import time
 import unicodedata
 import uuid
-import zipfile
 from pathlib import Path
 
 DATA = Path(os.environ['STUDIO_DATA_ROOT']).absolute()
@@ -30,15 +29,16 @@ PROTECTED = re.compile(r'别[\s_-]*[动動]|別[\s_-]*[動动]|不要[\s_-]*[动
 
 def kind(path):
     ext=path.suffix.lower()
-    if ext in {'.md','.markdown','.txt','.docx','.zip'} and re.search(r'skill|技能包|技能合集',path.name,re.I):
-        return 'skill'
-    if ext=='.zip':
+    if ext in {'.zip','.skill'} or (ext in {'.md','.markdown','.txt','.docx'} and
+            re.search(r'skill|技能',path.name,re.I)):
+        # Never restore a README, sidecar note or example as a skill just
+        # because the filename contains "skill". No archive is extracted.
+        from skill_files import discover
         try:
-            if path.stat().st_size<=512*1024**2:
-                with zipfile.ZipFile(path) as z:
-                    if any(re.search(r'(?i)(?:^|/)skill\.md$',entry.filename.replace(chr(92),'/')) for entry in z.infolist()):
-                        return 'skill'
-        except (OSError,ValueError,zipfile.BadZipFile,NotImplementedError):pass
+            if discover(path,checked(path)):return 'skill'
+        except (ValueError,OSError,OverflowError):
+            pass
+        if ext in {'.skill','.zip'}:return None
     return TYPES.get(ext)
 
 def blocked(name):
@@ -89,6 +89,13 @@ def setup():
           path TEXT NOT NULL UNIQUE, name TEXT NOT NULL, kind TEXT NOT NULL, size INTEGER, mtime REAL, needle TEXT);
         CREATE INDEX IF NOT EXISTS searchable ON files(folder,kind);
         CREATE INDEX IF NOT EXISTS by_kind ON files(kind);
+        CREATE TABLE IF NOT EXISTS skill_details(
+          id TEXT PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE,
+          size INTEGER,mtime REAL,entries TEXT NOT NULL,terms TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS skill_extra(
+          root TEXT NOT NULL,path TEXT PRIMARY KEY,entries TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS skill_state(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+        INSERT OR IGNORE INTO skill_state VALUES('generation','0');
         CREATE TABLE IF NOT EXISTS labels (
           id TEXT PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE,
           star INTEGER NOT NULL DEFAULT 0, tags TEXT NOT NULL DEFAULT '[]', normalized TEXT NOT NULL DEFAULT '');
@@ -155,7 +162,7 @@ def reveal(path):
 
 def open_media(path):
     p=Path(path)
-    if kind(p) not in ('image','audio','video','document') or not permitted(p):
+    if not permitted(p) or kind(p) not in ('image','audio','video','document'):
         raise ValueError('请选择已授权的本地媒体或文档。')
     if os.name=='nt':os.startfile(str(p))
     else:subprocess.run(['/usr/bin/open',str(p)],check=True,timeout=12)
@@ -189,6 +196,42 @@ def key_for(path):
 
 def token(value):
     return unicodedata.normalize('NFKC',value).casefold()
+
+def walk_files(row, cancelled, on_error, candidate=None, exclude=()):
+    """Walk a validated grant on one volume. Never follow symlinks or junctions."""
+    root=Path(row['path'])
+    device=int(row['identity'].split(':')[0])
+    stack=[root]
+    while stack:
+        if cancelled():return
+        folder=stack.pop()
+        try:
+            if checked(folder,True).st_dev!=device:raise ValueError('目录所在磁盘已改变。')
+            with os.scandir(folder) as source:
+                for item in source:
+                    if cancelled():return
+                    name=item.name
+                    if name.startswith('.') or blocked(name) or name.lower() in SKIP:continue
+                    try:
+                        if candidate and not candidate(name) and not item.is_dir(follow_symlinks=False):continue
+                        info=item.stat(follow_symlinks=False)
+                        if link(info) or getattr(info,'st_file_attributes',0)&0x1006 or getattr(info,'st_flags',0)&0x8000:continue
+                        p=Path(item.path)
+                        if stat.S_ISDIR(info.st_mode):
+                            # On Windows DirEntry.stat may report device zero.
+                            if os.name=='nt':
+                                info=p.lstat()
+                                if not stat.S_ISDIR(info.st_mode) or link(info) or info.st_file_attributes&0x1006:continue
+                            if info.st_dev==device and p!=DATA and p not in exclude and p.suffix.lower() not in ('.app','.bundle','.photoslibrary','.framework'):
+                                stack.append(p)
+                        elif stat.S_ISREG(info.st_mode) and (not candidate or candidate(name)):
+                            yield p,info
+                    except InterruptedError:raise
+                    except (OSError,UnicodeError):on_error(Path(item.path))
+        except InterruptedError:raise
+        except (ValueError,OSError):
+            if folder==root:raise
+            on_error(folder)
 
 class Scanner:
     def __init__(self):
@@ -243,6 +286,9 @@ class Scanner:
             # Both folder grants and individually picked files live in folders.
             # Foreign-key cascades clear only material-index.sqlite3's files/labels.
             db.execute('DELETE FROM folders')
+            db.execute("DELETE FROM skill_extra")
+            db.execute("DELETE FROM skill_state WHERE key='latest'")
+            db.execute("UPDATE skill_state SET value=CAST(value AS INTEGER)+1 WHERE key='generation'")
             return {'ok':True,'grants':len(grants),'count':count}
 
     def worker(self):
@@ -271,54 +317,46 @@ class Scanner:
 
     def scan(self,row,cancel):
         if not online(row):raise ValueError('目录不可用')
-        root=Path(row['path'])
-        stack=[root]
         key=row['id']
         count=errors=0
         with connect() as db:
             db.execute('PRAGMA temp_store=FILE')
             db.execute('CREATE TEMP TABLE pending AS SELECT * FROM files WHERE 0')
-            while stack:
-                if cancel.is_set() or self.stop.is_set():return
-                folder=stack.pop()
+            def note_error(_):
+                nonlocal errors
+                errors+=1
+            def cancelled():
+                return cancel.is_set() or self.stop.is_set()
+            for p,info in walk_files(row,cancelled,note_error):
                 try:
-                    checked(folder,True)
-                    with os.scandir(folder) as source:
-                        for item in source:
-                            if cancel.is_set() or self.stop.is_set():return
-                            name=item.name
-                            if name.startswith('.') or blocked(name) or name.lower() in SKIP:continue
-                            try:
-                                info=item.stat(follow_symlinks=False)
-                                if link(info) or getattr(info,'st_file_attributes',0)&0x1006 or getattr(info,'st_flags',0)&0x8000:continue
-                                p=Path(item.path)
-                                if stat.S_ISDIR(info.st_mode):
-                                    # On Windows DirEntry.stat() reports a zero device number.
-                                    # Recheck the directory itself before crossing into it.
-                                    if os.name=='nt':
-                                        info=p.lstat()
-                                        if not stat.S_ISDIR(info.st_mode) or link(info) or info.st_file_attributes&0x1006:continue
-                                    if info.st_dev==int(row['identity'].split(':')[0]) and p!=DATA and p.suffix.lower() not in ('.app','.bundle','.photoslibrary','.framework'):stack.append(p)
-                                    continue
-                                if not stat.S_ISREG(info.st_mode):continue
-                                category=kind(p)
-                                if not category:continue
-                                db.execute('INSERT INTO pending VALUES (?,?,?,?,?,?,?,?)',
-                                           (key_for(p),key,str(p),name,category,info.st_size,info.st_mtime,token(str(p))))
-                                count+=1
-                                if count==1 or count%100==0:
-                                    with self.lock:
-                                        if not cancel.is_set():self.progress[key]=f'检索中 · {count:,} 项'
-                            except (OSError,UnicodeError):errors+=1
-                except (ValueError,OSError):
-                    if folder==root:raise
-                    errors+=1
+                    category=kind(p)
+                    if not category and p.suffix.lower()=='.zip':
+                        # An ordinary ZIP may contain named skill documents
+                        # without a literal SKILL.md entry. Respect a prior scan.
+                        if db.execute('SELECT 1 FROM skill_details WHERE id=? AND size=? AND mtime=?',
+                                      (key_for(p),info.st_size,info.st_mtime)).fetchone():
+                            category='skill'
+                    if not category:continue
+                    db.execute('INSERT INTO pending VALUES (?,?,?,?,?,?,?,?)',
+                               (key_for(p),key,str(p),p.name,category,info.st_size,info.st_mtime,token(str(p))))
+                    count+=1
+                    if count==1 or count%100==0:
+                        with self.lock:
+                            if not cancel.is_set():self.progress[key]=f'检索中 · {count:,} 项'
+                except (OSError,UnicodeError):errors+=1
             db.commit()
             if cancel.is_set() or self.stop.is_set() or not online(row):return
             db.execute('BEGIN IMMEDIATE')
             current=db.execute('SELECT * FROM folders WHERE id=? AND paused=0',(key,)).fetchone()
             if not current or cancel.is_set() or current['identity']!=row['identity']:return
             db.execute('CREATE UNIQUE INDEX pending_ids ON pending(id)')
+            # A normal media refresh should not reclassify a previously parsed
+            # skill document or lose the search terms of unchanged archives.
+            db.execute("""UPDATE pending SET kind='skill',
+                          needle=needle||' '||(SELECT terms FROM skill_details d WHERE d.id=pending.id)
+                          WHERE id IN (SELECT id FROM skill_details)
+                          AND EXISTS(SELECT 1 FROM skill_details d WHERE d.id=pending.id
+                              AND d.size=pending.size AND d.mtime=pending.mtime)""")
             db.execute('DELETE FROM files WHERE folder=? AND id NOT IN (SELECT id FROM pending)',(key,))
             db.execute('''INSERT INTO files SELECT * FROM pending WHERE 1
                           ON CONFLICT(id) DO UPDATE SET folder=excluded.folder, name=excluded.name,

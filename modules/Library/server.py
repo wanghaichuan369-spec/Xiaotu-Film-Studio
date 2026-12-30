@@ -21,6 +21,7 @@ FILES.update({'/stage.js':'stage.js', '/stage.css':'stage.css'})
 import studio_index
 import showcase
 import preferences
+from skill_scan import SkillScan
 FILES.update({'/settings.js':'settings.js','/settings.css':'settings.css'})
 FILES.update({'/reel.js':'reel.js','/reel.css':'reel.css'})
 motion=Path(studio_index.__file__).resolve().with_name('ambient.js')
@@ -40,6 +41,7 @@ class LibraryHTTP(ThreadingHTTPServer):
         self.name='sst_media_'+str(self.server_port)
         self.check_lock=threading.Lock()
         self.scanner=Scanner()
+        self.skills=SkillScan()
         showcase.configure()
         self.grant=os.environ.pop('STUDIO_GRANT_KEY','')
         self.guard=threading.Lock()
@@ -140,6 +142,8 @@ class Handler(BaseHTTPRequestHandler):
             data=self.body()
             key=data.get('id','')
             if not isinstance(key,str):raise ValueError('编号无效。')
+            if loc.path=='/api/skills/scan':
+                return self.json(app.skills.start(data))
             if loc.path=='/api/preferences':
                 return self.json(preferences.save(data))
             if loc.path in ('/api/preferences/config','/api/preferences/check'):
@@ -175,6 +179,7 @@ class Handler(BaseHTTPRequestHandler):
             elif loc.path=='/api/open':open_media(lookup(key)['path'])
             else:return self.json({'error':'操作无效。'},404)
             return self.json({'ok':True})
+        if loc.path=='/api/skills/scan':return self.json(app.skills.status())
         if loc.path=='/api/preferences':
             return self.json({'values':preferences.load(),'defaults':preferences.DEFAULTS})
         if loc.path=='/api/reel':return self.json(showcase.catalog())
