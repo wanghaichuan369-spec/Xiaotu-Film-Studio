@@ -200,6 +200,17 @@ const electron={app,BrowserWindow,WebContentsView,ipcMain:Object.assign(emit,{ha
     return {response:allowGrant ? 1 : 0};
   }}};
 const source=process.argv.includes('--source')?__dirname:path.resolve(__dirname,'release','resources','app');
+const offlineSites=process.argv.includes('--offline-sites');
+const assets=source===__dirname?path.resolve(__dirname,'..'):path.resolve(source,'../..');
+const cloudEntries=[
+  ['libtv','https://www.liblib.tv/'],
+  ['neowow','https://xwow.neodomain.cn/neo-tv'],
+  ['jimeng','https://jimeng.jianying.com/ai-tool/home?type=image'],
+  ['tapnow','https://tapnow.ai/canvas/projects'],
+  ['higgsfield','https://higgsfield.ai/canvas'],
+  ['workrally','https://workrally.qq.com/'],
+  ['moke','https://www.mokeaigc.ai/']
+];
 const ambientFile=path.join(__dirname,source===__dirname?'../common/ambient.js':'release/common/ambient.js');
 const ambientSource=fs.readFileSync(ambientFile,'utf8');
 function evaluate(name){
@@ -217,7 +228,7 @@ function evaluate(name){
     return require(id);
   };
   vm.runInNewContext(fs.readFileSync(path.join(source,name),'utf8'),{
-    require:custom,__dirname:source,process:{argv:['qa'],pid:23,env:{LOCALAPPDATA:profile,PATH:''}},
+    require:custom,__dirname:path.join(assets,'resources','app'),process:{argv:['qa'],pid:23,env:{LOCALAPPDATA:profile,PATH:''}},
     URL,Buffer,setTimeout,setImmediate,clearTimeout,AbortSignal,AbortController,console,module:mod,
     fetch:async(url,options)=>{
       grant={url,options};
@@ -319,6 +330,7 @@ function checkToolbar(){
   const html=fs.readFileSync(path.join(source,'index.html'),'utf8');
   const element=dataset=>({
     dataset,attrs:{},hidden:false,disabled:false,
+    scrollIntoView(opts){this.scrolled=opts.inline;},
     addEventListener(name,fn){this[name]=fn;},
     setAttribute(k,v){this.attrs[k]=v;}
   });
@@ -338,11 +350,17 @@ function checkToolbar(){
   assert.equal(modules.find(el=>el.dataset.room==='Study').textContent,'Study');
   assert.equal(tools.find(el=>el.dataset.canvas==='browser').textContent,'Open in browser');
   language.value='zh';language.change();assert.deepEqual(messages.at(-1),['studio:language','zh']);
-  assert.deepEqual(tools.map(b=>b.dataset.canvas),['home','local','libtv','neowow','jimeng','tapnow','higgsfield','back','refresh','browser']);
-  for(const site of ['local','libtv','neowow','jimeng','tapnow','higgsfield']){
+  assert.equal(tools.find(b=>b.dataset.canvas==='workrally').textContent,'WorkRally');
+  assert.equal(tools.find(b=>b.dataset.canvas==='moke').textContent,'MOKE AIGC');
+  assert(html.includes('data-canvas="workrally">WorkRally 在线')&&html.includes('data-canvas="moke">MOKE 在线'));
+  assert.match(html,/\.canvas-sites\{[^}]*min-width:0[^}]*overflow-x:auto/);
+  const names=cloudEntries.map(([id])=>id);
+  assert.deepEqual(tools.map(b=>b.dataset.canvas),['home','local',...names,'back','refresh','browser']);
+  for(const site of ['local',...names]){
     renderer.emit('studio:state',{}, {room:'Canvas',site,busy:false});
     assert(!bar.hidden && trail.hidden===(site==='local'));
     const active=tools.find(b=>b.attrs['aria-pressed']==='true');
+    assert.equal(active.scrolled,'nearest');
     active.click();
     assert.deepEqual(messages.at(-1),['studio:canvas',site]);
   }
@@ -351,8 +369,13 @@ function checkToolbar(){
   console.log('PASS actual toolbar markup, eight modules, language and canvas controls');
 }
 async function testLearning(sender,toolbarEvent){
-  const sites=JSON.parse(fs.readFileSync(path.join(source,'../../modules/Study/ui/sites.json'),'utf8'));
+  const sites=JSON.parse(fs.readFileSync(path.join(assets,'modules/Study/ui/sites.json'),'utf8'));
   const api=evaluate('study-browser.cjs');
+  for(const [,url] of cloudEntries.slice(-2))assert.equal(sites.filter(item=>item.url===url).length,1);
+  for(const url of ['https://qq.com/','https://other.qq.com/','https://mokeaigc.ai/','https://www.mokeaigc.ai.other.invalid/']){
+    assert.equal(api.initial({url,mode:'off'}),null);
+  }
+  console.log('PASS Study catalog',sites.length,'URLs, including both new services exactly once');
   for(const item of sites)assert.equal(api.initial({url:item.url,mode:'off'}).url,item.url);
   assert((await call('studyWeb',{url:'https://unlisted.invalid/',mode:'zh'})).error);
   assert((await call('studyWeb',{url:'file:///private/',mode:'en'})).error);
@@ -582,13 +605,17 @@ async function test(){
   const cloudSite=()=>studioMessages.filter(([event])=>event==='studio:state').at(-1)[1];
   key(4);await until(()=>room()==='Canvas');
   const flushBefore=localCanvasFlushes;
-  for(const [site,url] of [
-    ['libtv','https://www.liblib.tv/'],
-    ['neowow','https://xwow.neodomain.cn/neo-tv'],
-    ['jimeng','https://jimeng.jianying.com/ai-tool/home?type=image'],
-    ['tapnow','https://tapnow.ai/canvas/projects'],
-    ['higgsfield','https://higgsfield.ai/canvas']
-  ]){
+  const cloud=evaluate('cloud.cjs');
+  for(const [site,entry] of cloudEntries.slice(-2)){
+    const host=new URL(entry).hostname;
+    assert.equal(cloud.linkFor(site,entry),entry);
+    for(const url of ['https://qq.com/','https://other.qq.com/','https://mokeaigc.ai/',
+        'https://sub.'+host+'/',entry.replace('https:','http:'),'https://'+host+':8443/',
+        'https://'+host+'.example.invalid/','https://user@'+host+'/']){
+      assert.equal(cloud.linkFor(site,url),null,url);
+    }
+  }
+  for(const [site,url] of cloudEntries){
     toolbar(site);
     await until(()=>cloudSite().site===site&&!cloudSite().busy);
     const remote=activeView;
@@ -616,8 +643,14 @@ async function test(){
     toolbar('back');await until(()=>room()==='Canvas');
     assert(remote.prefs.session.persisted);
   }
-  assert.equal(localCanvasFlushes-flushBefore,5);
-  assert.equal(persistent.size,6);
+  assert.equal(localCanvasFlushes-flushBefore,cloudEntries.length);
+  assert.equal(persistent.size,cloudEntries.length+1);
+  toolbar('workrally');await until(()=>cloudSite().site==='workrally'&&!cloudSite().busy);
+  const firstOnline=activeView;
+  toolbar('moke');await until(()=>cloudSite().site==='moke'&&!cloudSite().busy);
+  assert(firstOnline.webContents.isDestroyed());
+  assert.notEqual(firstOnline.prefs.session,activeView.prefs.session);
+  toolbar('back');await until(()=>room()==='Canvas');
   toolbar('jimeng');await until(()=>cloudSite().site==='jimeng'&&!cloudSite().busy);
   assert.equal(activeView.prefs.session,persistent.get('persist:workbench-online-jimeng'));
   toolbar('local');await until(()=>room()==='Canvas');
@@ -626,7 +659,8 @@ async function test(){
   await until(()=>cloudSite().site==='neowow'&&!cloudSite().busy);
   toolbar('home');await until(()=>room()==='Library');
   assert.equal(peak,1);
-  console.log('PASS exact five URL entries, separate sessions, no native bridge, private addresses denied, history, online retry, browser target, saved local canvas and return home (no network)');
+  console.log('PASS seven URL entries, exact host rules, separate sessions, no native bridge, private addresses denied, history, retry, browser target, saved canvas and return home');
+  if(offlineSites)return;
   key(8);
   await until(()=>activeView?.prefs.session.persistent==='persist:xx-studio-interactive');
   assert.equal(activeChildCount,0);

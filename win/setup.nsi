@@ -14,17 +14,17 @@ SetOverwrite on
 SetDatablockOptimize on
 ShowInstDetails show
 ShowUninstDetails show
-VIProductVersion "2.7.0.30"
+VIProductVersion "2.7.0.31"
 VIAddVersionKey /LANG=2052 "ProductName" "洗小土影视工作台"
 VIAddVersionKey /LANG=2052 "ProductVersion" "2.7.0"
 VIAddVersionKey /LANG=2052 "FileDescription" "洗小土影视工作台安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "2.7.0.30"
+VIAddVersionKey /LANG=2052 "FileVersion" "2.7.0.31"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "洗小土影视工作台"
 !define MUI_ICON "studio.ico"
 !define MUI_UNICON "studio.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "安装洗小土影视工作台"
-!define MUI_WELCOMEPAGE_TEXT "将本地素材、音效、学习、分镜、画布、拉片、Atelier 和互动影游安装到当前 Windows 用户账户。进入「画布」后可切换本地画布、LibTV、NeoWoW、即梦、TapNow 和 Higgsfield。$\r$\n$\r$\n首次打开后，从首页设置选择语言和外观。在「本地素材」中可添加单个文件，或授权自动检索指定文件夹。可随时暂停或移除授权，原文件保留在原处。$\r$\n$\r$\n更新前请保存工程并退出已运行的洗小土影视工作台。"
+!define MUI_WELCOMEPAGE_TEXT "将本地素材、音效、学习、分镜、画布、拉片、Atelier 和互动影游安装到当前 Windows 用户账户。进入「画布」后可切换本地画布、LibTV、NeoWoW、即梦、TapNow、Higgsfield、WorkRally 和 MOKE AIGC。$\r$\n$\r$\n首次打开后，从首页设置选择语言和外观。在「本地素材」中可添加单个文件，或授权自动检索指定文件夹。可随时暂停或移除授权，原文件保留在原处。$\r$\n$\r$\n更新前请保存工程并退出已运行的洗小土影视工作台。"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\洗小土影视工作台.exe"

@@ -8,7 +8,8 @@ if (process.isMainFrame) {
     const selector=document.getElementById('language');
     const en={Sound:'Sound',Study:'Study',Board:'Storyboards',Canvas:'Canvas',Film:'Film Analysis',Library:'Local Media',
       Atelier:'Atelier',Interactive:'Interactive',home:'Back to home',local:'Local canvas',libtv:'LibTV',neowow:'NeoWoW',jimeng:'Jimeng',
-      tapnow:'TapNow',higgsfield:'Higgsfield',back:'Back',refresh:'Refresh',browser:'Open in browser'};
+      tapnow:'TapNow',higgsfield:'Higgsfield',workrally:'WorkRally',moke:'MOKE AIGC',
+      back:'Back',refresh:'Refresh',browser:'Open in browser'};
     const original=new Map([...buttons,...tools].map(el=>[el,[el.textContent,el.title]]));
     let language='';
     function localize(lang){
@@ -39,8 +40,10 @@ if (process.isMainFrame) {
       canvasBar.querySelector('.trail').hidden=!state.site||state.site==='local';
       for(const control of tools){
         control.disabled=state.busy;
-        if(['local','libtv','neowow','jimeng','tapnow','higgsfield'].includes(control.dataset.canvas)){
-          control.setAttribute('aria-pressed',String(state.site===control.dataset.canvas));
+        if(['local','libtv','neowow','jimeng','tapnow','higgsfield','workrally','moke'].includes(control.dataset.canvas)){
+          const selected=state.site===control.dataset.canvas;
+          control.setAttribute('aria-pressed',String(selected));
+          if(selected&&!canvasBar.hidden)control.scrollIntoView?.({block:'nearest',inline:'nearest'});
         }
       }
       buttons.forEach(b=>{

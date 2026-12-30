@@ -4920,5 +4920,10 @@
  "重新选择素材": "Choose other media",
  "随机试听音乐": "Shuffle music",
  "打开分镜": "Open Storyboards",
- "从电脑添加会替换对应栏的展示。也可点选下方素材，按加入顺序展示。原文件不变。": "Adding files from your computer replaces the matching rows. Or choose items below in order. Originals are kept."
+ "从电脑添加会替换对应栏的展示。也可点选下方素材，按加入顺序展示。原文件不变。": "Adding files from your computer replaces the matching rows. Or choose items below in order. Originals are kept.",
+ "进入腾讯的 AI 影视创作平台，打开在线工作区。": "Open Tencent’s AI filmmaking workspace.",
+ "查找影视提示词、创作技能、视频教程和 MCP 资源。": "Browse filmmaking prompts, creative skills, video tutorials and MCP resources.",
+ "WorkRally 在线": "WorkRally",
+ "MOKE 在线": "MOKE AIGC",
+ "MOKE AIGC 在线": "MOKE AIGC"
 }

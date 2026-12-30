@@ -9,18 +9,23 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#111111;color:#f2f2f2;font:14px "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 nav{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#111111;border-bottom:1px solid #ffffff18}
-#canvasBar{height:46px;gap:5px;background:#181818;justify-content:flex-start;padding:0 14px;overflow-x:auto;scrollbar-width:thin}
+#canvasBar{height:46px;gap:5px;background:#181818;justify-content:flex-start;padding:0 14px}
+#canvasBar .canvas-sites{display:flex;align-items:center;gap:5px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-block:4px}
 #canvasBar button{font-size:12px;padding:5px 13px;white-space:nowrap}
-#canvasBar .trail{display:flex;gap:5px;margin-left:auto}
+#canvasBar .trail{display:flex;gap:5px;margin-left:auto;flex:none}
 #canvasBar [data-canvas=home]{border-color:transparent;background:none;color:#c6c6c6;padding-right:17px}
 #canvasBar button{flex:none}
-@media(max-width:1110px){
+@media(max-width:1210px){
  #canvasBar{gap:3px;padding-inline:8px}
  #canvasBar button,#canvasBar [data-canvas=home]{padding:6px 9px}
- #canvasBar .trail{gap:3px}
+ #canvasBar .canvas-sites,#canvasBar .trail{gap:3px}
 }
-@media(max-width:955px){
- #canvasBar button,#canvasBar [data-canvas=home]{padding:6px 7px;font-size:11px}
+@media(max-width:1060px){
+ #canvasBar button,#canvasBar [data-canvas=home]{padding:6px 6px;font-size:11px}
+}
+@media(max-width:940px){
+ #canvasBar{padding-inline:6px}
+ #canvasBar button,#canvasBar [data-canvas=home]{padding-inline:5px}
 }
 #canvasBar:not([hidden])~main{height:calc(100% - 98px)}
 button{font:inherit;font-size:13px;color:#dedede;background:#ffffff09;padding:6px 20px;border:1px solid #ffffff26;border-radius:100px;cursor:pointer;transition:background .14s,color .14s}
@@ -49,12 +54,16 @@ p{max-width:580px;white-space:pre-line;line-height:1.8;color:#bebebe}
 </nav>
 <nav id="canvasBar" aria-label="画布工作区" hidden>
 <button data-canvas="home" aria-label="返回工作台"><span aria-hidden="true">← </span>返回工作台</button>
+<div class="canvas-sites">
 <button data-canvas="local">本地画布</button>
 <button data-canvas="libtv">LibTV 在线</button>
 <button data-canvas="neowow">NeoWoW 在线</button>
 <button data-canvas="jimeng">即梦在线</button>
 <button data-canvas="tapnow">TapNow 在线</button>
 <button data-canvas="higgsfield">Higgsfield 在线</button>
+<button data-canvas="workrally">WorkRally 在线</button>
+<button data-canvas="moke">MOKE 在线</button>
+</div>
 <div class="trail" hidden>
   <button data-canvas="back" title="没有历史时返回本地画布">后退</button>
   <button data-canvas="refresh">刷新</button>

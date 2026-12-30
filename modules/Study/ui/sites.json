@@ -84,6 +84,18 @@
     "desc": "按景别、色彩、场景等条件检索电影画面。"
   },
   {
+    "title": "WorkRally",
+    "url": "https://workrally.qq.com/",
+    "group": "提示词与工具",
+    "desc": "进入腾讯的 AI 影视创作平台，打开在线工作区。"
+  },
+  {
+    "title": "MOKE AIGC",
+    "url": "https://www.mokeaigc.ai/",
+    "group": "提示词与工具",
+    "desc": "查找影视提示词、创作技能、视频教程和 MCP 资源。"
+  },
+  {
     "title": "提示工程指南",
     "url": "https://www.promptingguide.ai/zh",
     "group": "提示词与工具",
@@ -100,11 +112,5 @@
     "url": "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics",
     "group": "提示词与工具",
     "desc": "了解图像提示词的写法和组织方式。"
-  },
-  {
-    "title": "MOKE AIGC",
-    "url": "https://www.mokeaigc.ai/",
-    "group": "提示词与工具",
-    "desc": "查看视觉创作工具和 MCP 相关资源。"
   }
 ]

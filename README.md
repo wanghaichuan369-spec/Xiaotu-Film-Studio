@@ -12,7 +12,7 @@ Local-first filmmaking tools for macOS and Windows. Organize footage, build stor
 
 ## 从哪里开始
 
-本仓库是 2.7 版（构建 30）的公开源码。八个工作区共用一个桌面应用，从首页右上角的「设置」可以切换简体中文和 English。
+本仓库是 2.7 版（构建 31）的公开源码。八个工作区共用一个桌面应用，从首页右上角的「设置」可以切换简体中文和 English。
 
 | 工作区 | 从这里开始 | 代码 |
 | --- | --- | --- |
@@ -39,6 +39,12 @@ Local-first filmmaking tools for macOS and Windows. Organize footage, build stor
 | 语言 | 简体中文和 English 与桌面语言菜单同步，只更改界面，保留作品内容和字幕。 |
 
 点击「保存」后，外观和预览偏好保存在本机。背景光效应用于本地素材、音效、学习、分镜和拉片，保留两套画布和素材原色。Agent 使用本机标准输入输出（stdio）连接，配置中含本机路径，请勿直接分享或提交到 Git。
+
+## 在线创作网站
+
+- 打开「画布」，从顶部选择 [WorkRally](https://workrally.qq.com/) 或 [MOKE AIGC](https://www.mokeaigc.ai/)。点击「本地画布」可回到项目。
+- 在「学习 → 在线学习 → 提示词与工具」也能找到这两个网站。可以按平台名称或网址搜索。
+- 网站在点选后加载。登录、上传素材和使用付费功能均由你在网站中操作。
 
 ## 一键扫描技能
 
@@ -80,6 +86,8 @@ python3 -B tools/prepare.py --models
 ## 开发与测试
 
 ```sh
+node qa/31/test_sites.cjs
+node win/check_host.cjs --source --offline-sites
 node win/test_reel.cjs
 node win/test_arrange.cjs
 node interactive/build.js
@@ -93,7 +101,7 @@ python3 -I -B qa/30/test_skill_scan.py
 
 ## English
 
-The public source includes eight workspaces, a local media index, Chinese and English UI options, and a permission-based MCP bridge. Start with Git, Python 3.11+, Node.js 22 and npm. Run `python3 -B tools/prepare.py --all` from the repository root, then follow the [macOS](mac/README.md) or [Windows](win/BUILD.md) build guide. Models and runtimes are downloaded separately. Use your own media for editing and tests. Home → Settings includes four palettes, custom colors, startup and hover preferences, UI language and custom stdio MCP client setup. Permission is granted separately in the active canvas. To refresh skills, allow a folder in Local Media, then choose Scan now in Storyboards → Skills or scan from the Skills filter in Local Media. The scanner reads metadata without installing or executing skills.
+The public source includes eight workspaces, a local media index, Chinese and English UI options, and a permission-based MCP bridge. Start with Git, Python 3.11+, Node.js 22 and npm. Run `python3 -B tools/prepare.py --all` from the repository root, then follow the [macOS](mac/README.md) or [Windows](win/BUILD.md) build guide. Models and runtimes are downloaded separately. Use your own media for editing and tests. WorkRally and MOKE AIGC are available in Canvas and in Study → Online learning → Prompts and tools. Home → Settings includes four palettes, custom colors, startup and hover preferences, UI language and custom stdio MCP client setup. Permission is granted separately in the active canvas. To refresh skills, allow a folder in Local Media, then choose Scan now in Storyboards → Skills or scan from the Skills filter in Local Media. The scanner reads metadata without installing or executing skills.
 
 ## 许可
 

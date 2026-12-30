@@ -3,10 +3,10 @@ import WebKit
 import UniformTypeIdentifiers
 
 private enum Workspace: Int, CaseIterable {
-    case local, libTV, neoWow, jimeng, tapNow, higgsfield
+    case local, libTV, neoWow, jimeng, tapNow, higgsfield, workRally, moke
 
     var label: String {
-        if StudioLocale.english { return ["Local","LibTV","NeoWoW","Jimeng","TapNow","Higgsfield"][rawValue] }
+        if StudioLocale.english { return ["Local","LibTV","NeoWoW","Jimeng","TapNow","Higgsfield","WorkRally","MOKE AIGC"][rawValue] }
         switch self {
         case .local: return "本地画布"
         case .libTV: return "LibTV 在线"
@@ -14,8 +14,17 @@ private enum Workspace: Int, CaseIterable {
         case .jimeng: return "即梦在线"
         case .tapNow: return "TapNow 在线"
         case .higgsfield: return "Higgsfield 在线"
+        case .workRally: return "WorkRally 在线"
+        case .moke: return "MOKE 在线"
         }
     }
+
+    var shortLabel: String {
+        if StudioLocale.english { return label }
+        return ["本地画布","LibTV","NeoWoW","即梦","TapNow","Higgsfield","WorkRally","MOKE"][rawValue]
+    }
+
+    var exactHost: Bool { self == .workRally || self == .moke }
 
     var home: URL? {
         switch self {
@@ -25,6 +34,8 @@ private enum Workspace: Int, CaseIterable {
         case .jimeng: return URL(string: "https://jimeng.jianying.com/ai-tool/home?type=image")
         case .tapNow: return URL(string: "https://tapnow.ai/canvas/projects")
         case .higgsfield: return URL(string: "https://higgsfield.ai/canvas")
+        case .workRally: return URL(string: "https://workrally.qq.com/")
+        case .moke: return URL(string: "https://www.mokeaigc.ai/")
         }
     }
 
@@ -36,12 +47,15 @@ private enum Workspace: Int, CaseIterable {
         case .jimeng: return "jimeng.jianying.com"
         case .tapNow: return "tapnow.ai"
         case .higgsfield: return "higgsfield.ai"
+        case .workRally: return "workrally.qq.com"
+        case .moke: return "www.mokeaigc.ai"
         }
     }
 
     func owns(_ url: URL?) -> Bool {
         guard self != .local, let url, url.scheme == "https", let host = url.host?.lowercased(),
               url.user == nil, url.password == nil, url.port == nil || url.port == 443 else { return false }
+        if exactHost { return host == domain }
         if self == .libTV && (host == "libtv.com" || host.hasSuffix(".libtv.com")) { return true }
         if self == .neoWow && (host == "neowow.cn" || host.hasSuffix(".neowow.cn")) { return true }
         return host == domain || host.hasSuffix("." + domain)
@@ -58,6 +72,8 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
     private let status = NSTextField(wrappingLabelWithString: "")
     private let toggle = NSSegmentedControl(labels: Workspace.allCases.map(\.label), trackingMode: .selectOne, target: nil, action: nil)
     private let bar = NSStackView()
+    private let siteTools = NSStackView()
+    private lazy var barHeight = bar.heightAnchor.constraint(equalToConstant:30)
     private let onlineTools = NSStackView()
     private let retry = NSButton(title: "重新加载", target: nil, action: nil)
     private var web: WKWebView?
@@ -95,8 +111,12 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
         toggle.toolTip = "在本地画布与在线创作平台之间切换"
         bar.orientation = .horizontal
         bar.spacing = 8
-        bar.addArrangedSubview(toolbarButton("返回工作台", "house", #selector(home)))
-        bar.addArrangedSubview(toggle)
+        siteTools.orientation = .horizontal
+        siteTools.alignment = .centerY
+        siteTools.addArrangedSubview(toolbarButton("返回工作台", "house", #selector(home)))
+        siteTools.addArrangedSubview(toggle)
+        siteTools.setVisibilityPriority(.mustHold,for:toggle)
+        bar.addArrangedSubview(siteTools)
         onlineTools.orientation = .horizontal
         onlineTools.spacing = 5
         onlineTools.addArrangedSubview(toolbarButton("后退", "chevron.backward", #selector(back)))
@@ -104,6 +124,7 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
         onlineTools.addArrangedSubview(toolbarButton("打开链接…", "link", #selector(enterURL)))
         onlineTools.addArrangedSubview(toolbarButton("在浏览器打开", "safari", #selector(openBrowser)))
         onlineTools.addArrangedSubview(toolbarButton("回到本地画布", "rectangle.on.rectangle", #selector(localCanvas)))
+        for item in onlineTools.arrangedSubviews { onlineTools.setVisibilityPriority(.mustHold,for:item) }
         bar.addArrangedSubview(onlineTools)
         onlineTools.isHidden = true
         retry.target = self
@@ -125,7 +146,7 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
         status.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             bar.leadingAnchor.constraint(equalTo:view.leadingAnchor, constant:13), bar.topAnchor.constraint(equalTo:view.topAnchor, constant:4),
-            bar.heightAnchor.constraint(equalToConstant:30), bar.trailingAnchor.constraint(lessThanOrEqualTo:view.trailingAnchor,constant:-8),
+            barHeight, bar.trailingAnchor.constraint(lessThanOrEqualTo:view.trailingAnchor,constant:-8),
             stage.topAnchor.constraint(equalTo:bar.bottomAnchor, constant:3), stage.bottomAnchor.constraint(equalTo:view.bottomAnchor),
             stage.leadingAnchor.constraint(equalTo:view.leadingAnchor), stage.trailingAnchor.constraint(equalTo:view.trailingAnchor),
             status.centerXAnchor.constraint(equalTo:stage.centerXAnchor), status.centerYAnchor.constraint(equalTo:stage.centerYAnchor),
@@ -150,7 +171,8 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
         toggle.setAccessibilityLabel(StudioLocale.text("画布工作区","Canvas workspaces"))
         for site in Workspace.allCases {
             toggle.setLabel(site.label,forSegment:site.rawValue)
-            toggle.setToolTip(site.home?.host ?? site.label,forSegment:site.rawValue)
+            let tip = site.home?.host.map { site.label + " · " + $0 } ?? site.label
+            toggle.setToolTip(tip,forSegment:site.rawValue)
         }
         retry.title = StudioLocale.text("重新加载","Retry")
         toggle.invalidateIntrinsicContentSize()
@@ -170,15 +192,44 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
     }
 
     private func layoutControls() {
-        let width = view.bounds.width
-        let compact = width < 1290
-        for (index, button) in compactButtons.enumerated() {
-            let keepTitle = index == 0 || (index == compactButtons.count - 1 && width >= 1030)
-            button.imagePosition = compact && !keepTitle && button.image != nil ? .imageOnly : .imageLeading
-            button.controlSize = width < 1030 ? .small : .regular
+        let width = view.bounds.width > 0 ? view.bounds.width : (window?.contentLayoutRect.width ?? 900)
+        let usable = width - 32
+        let size: NSControl.ControlSize = width < 1080 ? .small : .regular
+        for button in compactButtons {
+            button.controlSize = size
+            button.imagePosition = .imageLeading
         }
-        toggle.controlSize = width < 1030 ? .small : .regular
-        bar.spacing = width < 1030 ? 4 : 8
+        toggle.controlSize = size
+        siteTools.spacing = width < 1080 ? 4 : 8
+        func labelSites(short: Bool) {
+            for site in Workspace.allCases {
+                let label = short ? site.shortLabel : site.label
+                if toggle.label(forSegment:site.rawValue) != label {
+                    toggle.setLabel(label,forSegment:site.rawValue)
+                }
+            }
+            toggle.invalidateIntrinsicContentSize()
+        }
+        // Keep all eight tabs visible, with the full service name in each tooltip.
+        labelSites(short: width < 1020)
+        let home = compactButtons[0]
+        func firstRowWidth() -> CGFloat {
+            toggle.intrinsicContentSize.width + siteTools.spacing + home.intrinsicContentSize.width
+        }
+        if firstRowWidth() > usable {
+            labelSites(short:true)
+            if firstRowWidth() > usable && home.image != nil { home.imagePosition = .imageOnly }
+        }
+        let commands = compactButtons.dropFirst()
+        let actionsWidth = commands.reduce(CGFloat(0)) { $0 + $1.intrinsicContentSize.width + onlineTools.spacing }
+        let twoRows = online && (width < 1160 || firstRowWidth() + 8 + actionsWidth > usable)
+        if twoRows && actionsWidth > usable {
+            for button in commands where button.image != nil { button.imagePosition = .imageOnly }
+        }
+        bar.orientation = twoRows ? .vertical : .horizontal
+        bar.alignment = twoRows ? .leading : .centerY
+        bar.spacing = twoRows ? 3 : 8
+        barHeight.constant = twoRows ? 60 : 30
     }
 
     private func makeView(remote: Bool) -> WKWebView {
@@ -212,6 +263,7 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
         workspace = .local
         failedDestination = nil
         onlineTools.isHidden = true
+        layoutControls()
         toggle.selectedSegment = 0
         let page = makeView(remote:false)
         message(StudioLocale.text("正在打开本地画布…","Opening local canvas…"))
@@ -263,6 +315,7 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
         failedDestination = nil
         toggle.selectedSegment = site.rawValue
         onlineTools.isHidden = false
+        layoutControls()
         let destination = preferred.flatMap { site.owns($0) ? $0 : nil } ?? (site == .libTV ? lastPages[site] : nil) ?? home
         message(StudioLocale.text("正在连接","Connecting to ") + site.label + "…")
         makeView(remote: true).load(URLRequest(url: destination))
@@ -372,7 +425,11 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
 
     private func remoteNavigation(_ url: URL) -> Bool {
         if url.scheme == "about" { return url.absoluteString == "about:blank" || url.absoluteString == "about:srcdoc" }
-        if url.scheme == "blob" { return url.absoluteString.hasPrefix("blob:https://") }
+        if url.scheme == "blob" {
+            guard url.absoluteString.hasPrefix("blob:https://") else { return false }
+            return !workspace.exactHost || workspace.owns(URL(string:String(url.absoluteString.dropFirst(5))))
+        }
+        if workspace.exactHost { return workspace.owns(url) }
         guard url.scheme == "https", let host = url.host?.lowercased(), !host.isEmpty,
               host != "localhost", !host.hasSuffix(".localhost"), !host.hasSuffix(".local"),
               host.contains("."), !host.allSatisfy({$0.isNumber || $0 == "."}), !host.contains(":") else { return false }
@@ -387,6 +444,9 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
     }
 
     func webView(_ page: WKWebView, decidePolicyFor response: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+        if workspace.exactHost && response.response.url.map(remoteNavigation) != true {
+            decisionHandler(.cancel); return
+        }
         let attachment = ((response.response as? HTTPURLResponse)?.value(forHTTPHeaderField:"Content-Disposition") ?? "").lowercased().hasPrefix("attachment")
         decisionHandler(!stopped && (attachment || !response.canShowMIMEType) ? .download : (stopped ? .cancel : .allow))
     }
@@ -415,7 +475,7 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
 
     func webView(_ sender: WKWebView, createWebViewWith config: WKWebViewConfiguration,
                  for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        guard online, !stopped, action.request.url.map(remoteNavigation) ?? true else { return nil }
+        guard online, !stopped, action.request.url.map(remoteNavigation) ?? !workspace.exactHost else { return nil }
         let popup = WKWebView(frame:.zero,configuration:config)
         popup.navigationDelegate = self
         popup.uiDelegate = self
@@ -467,6 +527,11 @@ final class CanvasModule: NSObject, WKNavigationDelegate, WKUIDelegate, WKScript
 
     func webView(_ page: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { track(download) }
     func webView(_ page: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) { track(download) }
+    func download(_ download: WKDownload, willPerformHTTPRedirection response: HTTPURLResponse,
+                  newRequest request: URLRequest, decisionHandler: @escaping (WKDownload.RedirectPolicy) -> Void) {
+        let allowed = !workspace.exactHost || workspace.owns(request.url)
+        decisionHandler(!stopped && allowed ? .allow : .cancel)
+    }
     private func track(_ task: WKDownload) { activeDownloads.insert(ObjectIdentifier(task)); task.delegate = self }
     func download(_ task: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
         guard let w = task.webView?.window ?? window, w.attachedSheet == nil, !stopped else { activeDownloads.remove(ObjectIdentifier(task)); completionHandler(nil); return }

@@ -9,7 +9,9 @@ const sites=new Map([
   ['neowow',{label:'NeoWoW',home:'https://xwow.neodomain.cn/neo-tv',domain:'xwow.neodomain.cn'}],
   ['jimeng',{label:'即梦',home:'https://jimeng.jianying.com/ai-tool/home?type=image',domain:'jimeng.jianying.com'}],
   ['tapnow',{label:'TapNow',home:'https://tapnow.ai/canvas/projects',domain:'tapnow.ai'}],
-  ['higgsfield',{label:'Higgsfield',home:'https://higgsfield.ai/canvas',domain:'higgsfield.ai'}]
+  ['higgsfield',{label:'Higgsfield',home:'https://higgsfield.ai/canvas',domain:'higgsfield.ai'}],
+  ['workrally',{label:'WorkRally',home:'https://workrally.qq.com/',domain:'workrally.qq.com',exact:true}],
+  ['moke',{label:'MOKE AIGC',home:'https://www.mokeaigc.ai/',domain:'www.mokeaigc.ai',exact:true}]
 ]);
 
 const blocked=new BlockList();
@@ -40,7 +42,9 @@ function linkFor(site,value){
   if(!provider)return null;
   if(!value||value==='open')return provider.home;
   const u=remote(value);
-  return u&&!u.port&&(u.hostname===provider.domain||u.hostname.endsWith('.'+provider.domain))?u.href:null;
+  if(!u||u.port)return null;
+  if(u.hostname===provider.domain)return u.href;
+  return !provider.exact&&u.hostname.endsWith('.'+provider.domain)?u.href:null;
 }
 function networkRules(partition,active){
   const pending=new Map();

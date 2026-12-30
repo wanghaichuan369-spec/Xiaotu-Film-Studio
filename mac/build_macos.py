@@ -71,7 +71,7 @@ def verify(app,src):
     res=app/'Contents/Resources'
     meta=plistlib.loads((app/'Contents/Info.plist').read_bytes())
     assert meta['CFBundleIdentifier']==BUNDLE and meta['CFBundleShortVersionString']=='2.7'
-    assert meta['CFBundleVersion']=='30'
+    assert meta['CFBundleVersion']=='31'
     assert meta.get('CFBundleIconFile')=='Studio.icns'
     assert sha256(res/'Studio.icns')==sha256(SWIFT/'Studio.icns')
     assert (res/'Studio.icns').read_bytes()[:4]==b'icns'
@@ -81,6 +81,11 @@ def verify(app,src):
         if not os.access(f,os.X_OK):raise ValueError('Missing executable permission: '+str(f))
     for name,expected,_ in model_files(src):
         if sha256(res/name)!=expected:raise ValueError('Incomplete model: '+name)
+    sites=json.loads((res/'Study/ui/sites.json').read_text(encoding='utf-8'))
+    host=(app/'Contents/MacOS/XiaoTuStudio').read_bytes()
+    for title,url in [('WorkRally','https://workrally.qq.com/'),('MOKE AIGC','https://www.mokeaigc.ai/')]:
+        if sum(site['title']==title and site['url']==url for site in sites)!=1 or url.encode('ascii') not in host:
+            raise ValueError('Website entry does not match: '+title)
     mark=(res/'Library/ui/studio-mark.png').read_bytes()
     assert mark.startswith(bytes.fromhex('89504e470d0a1a0a')) and mark[16:24]==bytes.fromhex('0000008000000080')
     assert 'src="/studio-mark.png"' in (res/'Library/ui/index.html').read_text(encoding='utf-8')
